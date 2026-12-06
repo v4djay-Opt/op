@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/industries", 0.8),
     entry("/about", 0.7),
     entry("/pricing", 0.6),
+    entry("/portfolio", 0.7),
     ...(publishedPosts.length ? [entry("/blog", 0.7)] : []),
     ...(publishedCaseStudies.length ? [entry("/case-studies", 0.7)] : []),
     entry("/careers", 0.3),

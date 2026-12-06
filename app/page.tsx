@@ -2,6 +2,7 @@ import { Hero } from "@/components/sections/Hero";
 import { ServicesStrip } from "@/components/sections/ServicesStrip";
 import { StatsRow } from "@/components/sections/StatsRow";
 import { Industries } from "@/components/sections/Industries";
+import { SelectedWork } from "@/components/sections/SelectedWork";
 import { RealEstatePromo } from "@/components/sections/RealEstatePromo";
 import { CaseStudies } from "@/components/sections/CaseStudies";
 import { Testimonials } from "@/components/sections/Testimonials";
@@ -12,6 +13,7 @@ import { CTABanner } from "@/components/sections/CTABanner";
 import { LocalBusinessSchema } from "@/components/seo/LocalBusinessSchema";
 import { SITE_URL } from "@/lib/site";
 import { publishedPosts } from "@/lib/data/posts";
+import { featuredProjects } from "@/lib/data/portfolio";
 import { publishedCaseStudies } from "@/lib/data/case-studies";
 import { homeFaqs } from "@/lib/data/faqs";
 import type { CaseStudyCard } from "@/components/sections/CaseStudies";
@@ -84,6 +86,7 @@ export default function Home() {
       <ServicesStrip />
       <StatsRow />
       <Industries />
+      <SelectedWork projects={featuredProjects} />
       <RealEstatePromo />
       <CaseStudies cases={cases} />
       <Testimonials />

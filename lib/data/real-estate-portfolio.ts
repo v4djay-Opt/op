@@ -20,13 +20,9 @@
  * - Featured projects always render first, then by "sortOrder".
  */
 
-export type PortfolioCategoryId =
-  | "broker"
-  | "channel-partner"
-  | "builder-developer"
-  | "project-landing"
-  | "luxury"
-  | "property-listing";
+import { realEstateSiteProjects, type PortfolioCategoryId } from "@/lib/data/portfolio";
+
+export type { PortfolioCategoryId };
 
 export const PORTFOLIO_CATEGORIES: { id: PortfolioCategoryId | "all"; label: string }[] = [
   { id: "all", label: "All Websites" },
@@ -64,7 +60,26 @@ export const PORTFOLIO_TYPE_BADGE: Record<PortfolioProjectType, string | null> =
   "team-previous-work": "Team's Previous Work",
 };
 
-export const realEstatePortfolio: PortfolioProject[] = [
+/* Genuine team-delivered projects from the shared portfolio data source,
+ * followed by labelled concept designs for uncovered categories. */
+const genuineProjects: PortfolioProject[] = realEstateSiteProjects.map((p, i) => ({
+  id: p.id,
+  title: p.title,
+  slug: p.slug,
+  category: p.campaignCategory ?? "broker",
+  description: p.description,
+  websiteUrl: p.live ? p.websiteUrl : "",
+  desktopImage: p.desktopImage,
+  mobileImage: p.mobileImage,
+  imageAlt: p.imageAlt,
+  projectType: "team-previous-work",
+  attribution: "",
+  featured: p.featured,
+  visible: true,
+  sortOrder: i,
+}));
+
+const conceptProjects: PortfolioProject[] = [
   {
     id: "concept-listing-portal",
     title: "Property Listing Portal",
@@ -77,9 +92,9 @@ export const realEstatePortfolio: PortfolioProject[] = [
     imageAlt: "Property listing website concept with map search and listing cards",
     projectType: "demo-project",
     attribution: "",
-    featured: true,
+    featured: false,
     visible: true,
-    sortOrder: 1,
+    sortOrder: 100,
   },
   {
     id: "concept-lead-crm",
@@ -95,7 +110,7 @@ export const realEstatePortfolio: PortfolioProject[] = [
     attribution: "",
     featured: false,
     visible: true,
-    sortOrder: 2,
+    sortOrder: 101,
   },
   {
     id: "concept-builder-site",
@@ -111,8 +126,13 @@ export const realEstatePortfolio: PortfolioProject[] = [
     attribution: "",
     featured: false,
     visible: true,
-    sortOrder: 3,
+    sortOrder: 102,
   },
+];
+
+export const realEstatePortfolio: PortfolioProject[] = [
+  ...genuineProjects,
+  ...conceptProjects,
 ];
 
 /** Projects shown on the page — featured first, then by sortOrder. */

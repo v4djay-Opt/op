@@ -698,9 +698,12 @@ export default function WebDesignPage() {
                 </div>
               ))}
             </div>
-            <div className="mt-8 text-center">
+            <div className="mt-8 flex items-center justify-center gap-6">
               <Link href="/case-studies" className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:gap-2 transition-all">
                 View All Case Studies <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link href="/portfolio" className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:gap-2 transition-all">
+                Browse Our Portfolio <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </FadeIn>
