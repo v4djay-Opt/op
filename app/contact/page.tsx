@@ -5,6 +5,7 @@ import { useState } from "react";
 import { PageHero } from "@/components/ui/PageHero";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { LocalBusinessSchema } from "@/components/seo/LocalBusinessSchema";
+import { trackEvent } from "@/lib/analytics";
 import { Mail, Phone, MapPin, Send, MessageCircle } from "lucide-react";
 
 const servicesList = [
@@ -26,6 +27,7 @@ export default function ContactPage() {
     phone: "",
     service: "",
     message: "",
+    site_url: "", // honeypot — must stay empty
   });
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
@@ -52,7 +54,10 @@ export default function ContactPage() {
 
       if (res.ok) {
         setStatus("success");
-        setForm({ name: "", email: "", phone: "", service: "", message: "" });
+        trackEvent("contact_form_submit_success", {
+          service: form.service || "unspecified",
+        });
+        setForm({ name: "", email: "", phone: "", service: "", message: "", site_url: "" });
       } else {
         setStatus("error");
         setErrorMsg(data.error || "Something went wrong. Please try again.");
@@ -83,6 +88,17 @@ export default function ContactPage() {
                 onSubmit={handleSubmit}
                 className="space-y-5 rounded-2xl border border-border bg-surface-alt p-6 sm:p-8"
               >
+                {/* Honeypot — invisible to humans; server drops filled submissions */}
+                <input
+                  type="text"
+                  name="site_url"
+                  value={form.site_url}
+                  onChange={handleChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="absolute -left-[9999px] h-0 w-0 opacity-0"
+                />
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-text mb-1.5">
                     Full Name

@@ -41,7 +41,20 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
-    const { name, email, phone, service, message } = body;
+
+    /* Honeypot — bots fill this hidden field. Silently accept & drop. */
+    if (typeof body.site_url === "string" && body.site_url.trim()) {
+      return NextResponse.json({ success: true }, { status: 200 });
+    }
+
+    const str = (v: unknown, max = 300): string =>
+      typeof v === "string" ? v.trim().slice(0, max) : "";
+
+    const name = str(body.name, 80);
+    const email = str(body.email, 120);
+    const phone = str(body.phone, 20);
+    const service = str(body.service, 120);
+    const message = str(body.message, 2000);
 
     if (!name || !email || !message) {
       return NextResponse.json(

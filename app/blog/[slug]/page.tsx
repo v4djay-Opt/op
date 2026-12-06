@@ -131,9 +131,10 @@ export default async function BlogPostPage({
         <div className="absolute -bottom-16 -right-16 h-[350px] w-[350px] blob-2 pointer-events-none animate-blob-float-delayed" style={{ background: "rgba(255,255,255,0.03)" }} />
         <div className="absolute top-10 right-1/3 h-[180px] w-[180px] rounded-full pointer-events-none animate-blob-float" style={{ background: "rgba(255,255,255,0.025)", animationDelay: "1.5s" }} />
         <div className="relative z-10 mx-auto max-w-3xl">
-          <FadeIn>
+          {/* CSS entrance (not FadeIn) so the h1/LCP paints before hydration */}
+          <div className="animate-hero-rise" style={{ ["--rise-duration" as string]: "0.5s" }}>
             {post.category && (
-              <span className="inline-block text-sm font-semibold uppercase tracking-wider text-white/50 font-display mb-3">
+              <span className="inline-block text-sm font-semibold uppercase tracking-wider text-white/70 font-display mb-3">
                 {post.category}
               </span>
             )}
@@ -145,7 +146,7 @@ export default async function BlogPostPage({
                 {post.excerpt}
               </p>
             )}
-            <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-white/60">
+            <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-white/70">
               <span>{formatDate(post.publishedAt)}</span>
               <span className="flex items-center gap-1">
                 <Clock className="h-4 w-4" />
@@ -157,7 +158,7 @@ export default async function BlogPostPage({
                 </span>
               )}
             </div>
-          </FadeIn>
+          </div>
         </div>
       </section>
 
@@ -178,7 +179,8 @@ export default async function BlogPostPage({
       {/* Featured image */}
       <section className="inner-page px-4 mt-12 md:mt-16 mb-10">
         <div className="mx-auto max-w-6xl">
-          <FadeIn>
+          {/* CSS entrance (not FadeIn) so the cover image/LCP paints before hydration */}
+          <div className="animate-hero-rise" style={{ ["--rise-duration" as string]: "0.5s", ["--rise-delay" as string]: "0.1s" }}>
             <div className="relative aspect-[21/9] rounded-2xl overflow-hidden border border-border shadow-card bg-surface-alt">
               {post.image ? (
                 <Image
@@ -207,7 +209,7 @@ export default async function BlogPostPage({
                 </div>
               )}
             </div>
-          </FadeIn>
+          </div>
         </div>
       </section>
 
@@ -226,9 +228,9 @@ export default async function BlogPostPage({
             {headings.length > 0 && (
               <FadeIn className="mb-10">
                 <div className="rounded-xl border border-border bg-white p-6 shadow-card">
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-text mb-4 font-display">
+                  <h2 className="text-sm font-bold uppercase tracking-wider text-text mb-4 font-display">
                     In This Article
-                  </h3>
+                  </h2>
                   <ul className="space-y-2.5">
                     {headings.map((h) => (
                       <li key={h.id}>

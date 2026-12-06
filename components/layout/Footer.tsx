@@ -58,7 +58,7 @@ function TypewriterCopyright() {
   }, []);
 
   return (
-    <span className="inline-flex items-center gap-0 text-sm text-[#c9a84c] max-md:text-[11px] font-mono tracking-wide">
+    <span className="inline-flex items-center gap-0 text-sm text-[#e8c96a] max-md:text-[11px] font-mono tracking-wide">
       {displayed}
       {showCursor && (
         <span
@@ -67,7 +67,7 @@ function TypewriterCopyright() {
             display: "inline-block",
             marginLeft: 1,
             animation: "tw-blink 0.7s step-end infinite",
-            color: "#c9a84c",
+            color: "#e8c96a",
           }}
         >|
         </span>
@@ -192,7 +192,7 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 px-4 py-8 lg:grid-cols-4 lg:gap-12 lg:px-0 lg:py-12">
           {/* Services */}
           <div className="space-y-5">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#c9a84c] font-display max-md:text-[13px]">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#e8c96a] font-display max-md:text-[13px]">
               Services
             </h3>
             <ul className="space-y-3">
@@ -212,7 +212,7 @@ export function Footer() {
 
           {/* Industries */}
           <div className="space-y-5 max-md:text-right">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#c9a84c] font-display max-md:text-[13px]">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#e8c96a] font-display max-md:text-[13px]">
               Industries
             </h3>
             <ul className="space-y-3">
@@ -240,7 +240,7 @@ export function Footer() {
 
           {/* Company */}
           <div className="space-y-5 max-md:hidden">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#c9a84c] font-display">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#e8c96a] font-display">
               Company
             </h3>
             <ul className="space-y-3">
@@ -265,12 +265,12 @@ export function Footer() {
 
           {/* Contact */}
           <div className="space-y-5 max-md:hidden lg:text-right">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#c9a84c] font-display">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#e8c96a] font-display">
               Contact
             </h3>
             <ul className="space-y-4">
               <li className="flex items-start gap-3 lg:justify-end">
-                <Mail className="h-5 w-5 shrink-0 text-[#c9a84c] mt-0.5" />
+                <Mail className="h-5 w-5 shrink-0 text-[#e8c96a] mt-0.5" />
                 <a
                   href="mailto:hello@optimaxstudio.com"
                   className="text-sm text-[#d0d8d0] transition-colors hover:text-white"
@@ -279,7 +279,7 @@ export function Footer() {
                 </a>
               </li>
               <li className="flex items-start gap-3 lg:justify-end">
-                <Phone className="h-5 w-5 shrink-0 text-[#c9a84c] mt-0.5" />
+                <Phone className="h-5 w-5 shrink-0 text-[#e8c96a] mt-0.5" />
                 <a
                   href="tel:+918957079052"
                   className="text-sm text-[#d0d8d0] transition-colors hover:text-white"
@@ -288,7 +288,7 @@ export function Footer() {
                 </a>
               </li>
               <li className="flex items-start gap-3 lg:justify-end">
-                <MapPin className="h-5 w-5 shrink-0 text-[#c9a84c] mt-0.5" />
+                <MapPin className="h-5 w-5 shrink-0 text-[#e8c96a] mt-0.5" />
                 <span className="text-sm text-[#d0d8d0] leading-relaxed">
                   104, GLS Crown Avenue,<br />
                   Wazirpur Road, Gurugram — 122505
@@ -312,7 +312,7 @@ export function Footer() {
             href="https://wa.me/918957079052"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#25d366] px-5 py-2.5 text-sm font-semibold text-white shadow-lg active:scale-95 transition-transform"
+            className="inline-flex items-center gap-2 rounded-full bg-[#25d366] px-5 py-2.5 text-sm font-semibold text-[#1e5040] shadow-lg active:scale-95 transition-transform"
           >
             <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
               <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
@@ -327,13 +327,13 @@ export function Footer() {
           <div className="flex items-center gap-6 max-md:gap-4">
             <Link
               href="/privacy-policy"
-              className="text-sm text-[#c9a84c] transition-colors hover:text-white max-md:text-[11px]"
+              className="text-sm text-[#e8c96a] transition-colors hover:text-white max-md:text-[11px]"
             >
               Privacy
             </Link>
             <Link
               href="/terms"
-              className="text-sm text-[#c9a84c] transition-colors hover:text-white max-md:text-[11px]"
+              className="text-sm text-[#e8c96a] transition-colors hover:text-white max-md:text-[11px]"
             >
               Terms
             </Link>

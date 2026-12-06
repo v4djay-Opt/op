@@ -10,7 +10,7 @@
   /* Text */
   --color-text: #1A2E1E;
   --color-text-secondary: #3D5444;
-  --color-muted: #7A9282;
+  --color-muted: #55705F; /* AA-compliant muted sage (was #7A9282, ~3:1 on cream — failed WCAG contrast) */
 
   /* Brand Accent — deep forest green */
   --color-accent: #2D6A4F;
@@ -144,6 +144,39 @@ body {
 
 .animate-blob-float-delayed {
   animation: blob-float 10s ease-in-out 3s infinite;
+}
+
+/* Hero entrance — CSS-driven so above-the-fold content never waits for JS
+   hydration (prevents the multi-second LCP render delay that JS-gated
+   opacity animations caused on slow devices). */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise-distance, 24px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-hero-rise {
+  animation: hero-rise var(--rise-duration, 0.7s)
+    cubic-bezier(0.25, 0.1, 0.25, 1) var(--rise-delay, 0s) both;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+.animate-bob {
+  animation: bob 1.6s ease-in-out infinite;
 }
 
 /* Organic blob shapes */
@@ -383,7 +416,9 @@ body {
   .animate-blob-float,
   .animate-blob-float-delayed,
   .animate-scroll-left,
-  .animate-marquee {
+  .animate-marquee,
+  .animate-hero-rise,
+  .animate-bob {
     animation: none;
   }
 }

@@ -33,7 +33,7 @@ export function CampaignFooter() {
             </p>
             <Link
               href="/"
-              className="group inline-flex items-center gap-1 text-sm font-medium text-[#c9a84c] transition-colors hover:text-white"
+              className="group inline-flex items-center gap-1 text-sm font-medium text-[#e8c96a] transition-colors hover:text-white"
             >
               Visit Main Website
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -42,12 +42,12 @@ export function CampaignFooter() {
 
           {/* Contact */}
           <div className="space-y-4">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#c9a84c] font-display">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#e8c96a] font-display">
               Contact
             </h3>
             <ul className="space-y-3">
               <li className="flex items-center gap-3">
-                <Mail className="h-4 w-4 shrink-0 text-[#c9a84c]" />
+                <Mail className="h-4 w-4 shrink-0 text-[#e8c96a]" />
                 <a
                   href={`mailto:${BUSINESS.email}`}
                   className="text-sm text-[#d0d8d0] transition-colors hover:text-white"
@@ -56,7 +56,7 @@ export function CampaignFooter() {
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <Phone className="h-4 w-4 shrink-0 text-[#c9a84c]" />
+                <Phone className="h-4 w-4 shrink-0 text-[#e8c96a]" />
                 <a
                   href={BUSINESS.phoneHref}
                   onClick={() => trackEvent("phone_click", { cta_source: "footer" })}
@@ -66,7 +66,7 @@ export function CampaignFooter() {
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin className="h-4 w-4 shrink-0 text-[#c9a84c] mt-0.5" />
+                <MapPin className="h-4 w-4 shrink-0 text-[#e8c96a] mt-0.5" />
                 <span className="text-sm text-[#d0d8d0] leading-relaxed">
                   104, GLS Crown Avenue, Wazirpur Road, Gurugram — 122505
                 </span>
@@ -76,7 +76,7 @@ export function CampaignFooter() {
 
           {/* WhatsApp + legal */}
           <div className="space-y-4 md:text-right">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#c9a84c] font-display">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#e8c96a] font-display">
               Quick Enquiry
             </h3>
             <div>
@@ -114,7 +114,7 @@ export function CampaignFooter() {
 
         {/* Bottom bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-6">
-          <p className="text-sm text-[#c9a84c] font-mono tracking-wide">
+          <p className="text-sm text-[#e8c96a] font-mono tracking-wide">
             © 2026 Optimax Studio. All rights reserved.
           </p>
           <p className="text-xs text-white/50">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, TrendingUp, ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -25,10 +26,12 @@ function CaseCard({ c, index }: { c: CaseStudyCard; index: number }) {
       {/* Image area */}
       <div className="relative h-52 w-full overflow-hidden shrink-0 bg-gradient-to-br from-accent/10 to-accent/5">
         {c.image ? (
-          <img
+          <Image
             src={c.image}
             alt={c.client}
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+            fill
+            sizes="(min-width: 768px) 33vw, 100vw"
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
@@ -179,13 +182,17 @@ export function CaseStudies({ cases }: { cases: CaseStudyCard[] }) {
               <button
                 key={i}
                 onClick={() => goTo(i)}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  i === page
-                    ? "w-6 bg-accent"
-                    : "w-2 bg-border hover:bg-muted"
-                }`}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
                 aria-label={`Go to page ${i + 1}`}
-              />
+              >
+                <span
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    i === page
+                      ? "w-6 bg-accent"
+                      : "w-2 bg-border hover:bg-muted"
+                  }`}
+                />
+              </button>
             ))}
           </div>
 

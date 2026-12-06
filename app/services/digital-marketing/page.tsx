@@ -316,21 +316,21 @@ export default function DigitalMarketingPage() {
         <div className="absolute top-10 right-1/3 h-[180px] w-[180px] rounded-full pointer-events-none animate-blob-float" style={{ background: "rgba(255,255,255,0.025)", animationDelay: "1.5s" }} />
         {/* img: alt="digital marketing agency team at Optimax Studio Gurgaon" */}
         <div className="relative z-10 mx-auto max-w-4xl text-center">
-          <FadeIn delay={0.1}>
+          <div className="animate-hero-rise" style={{ ["--rise-duration" as string]: "0.5s", ["--rise-delay" as string]: "0.1s" }}>
             <span className="inline-block text-sm font-semibold uppercase tracking-wider text-white/50 font-display mb-4 mt-2">
               Digital Marketing
             </span>
-          </FadeIn>
-          <FadeIn delay={0.2}>
+          </div>
+          <div className="animate-hero-rise" style={{ ["--rise-duration" as string]: "0.5s", ["--rise-delay" as string]: "0.2s" }}>
             <h1 className="text-[clamp(2rem,4.5vw,3.4rem)] font-bold text-white font-display leading-[1.12]">
               Digital Marketing Focused on Your Business Objectives
             </h1>
-          </FadeIn>
-          <FadeIn delay={0.3}>
+          </div>
+          <div className="animate-hero-rise" style={{ ["--rise-duration" as string]: "0.5s", ["--rise-delay" as string]: "0.3s" }}>
             <p className="mt-5 text-base font-normal text-white/75 max-w-[600px] mx-auto leading-relaxed">
               SEO, paid ads, social media, and performance marketing — all under one roof
             </p>
-          </FadeIn>
+          </div>
           <FadeIn delay={0.4}>
             <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
               <a

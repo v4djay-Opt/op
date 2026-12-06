@@ -45,21 +45,25 @@ export default async function ServicePage({
         <div className="absolute -bottom-16 -right-16 h-[350px] w-[350px] blob-2 pointer-events-none animate-blob-float-delayed" style={{ background: "rgba(255,255,255,0.03)" }} />
         <div className="absolute top-10 right-1/3 h-[180px] w-[180px] rounded-full pointer-events-none animate-blob-float" style={{ background: "rgba(255,255,255,0.025)", animationDelay: "1.5s" }} />
         <div className="relative z-10 mx-auto max-w-4xl text-center">
-          <FadeIn delay={0.1}>
-            <span className="inline-block text-sm font-semibold uppercase tracking-wider text-white/50 font-display mb-4">
-              Service
-            </span>
-          </FadeIn>
-          <FadeIn delay={0.2}>
-            <h1 className="text-[clamp(2rem,4.5vw,3.2rem)] font-bold text-white font-display leading-[1.15]">
-              {service.name}
-            </h1>
-          </FadeIn>
-          <FadeIn delay={0.3}>
-            <p className="mt-4 text-base font-normal text-white/75 max-w-[580px] mx-auto leading-relaxed">
-              {service.tagline}
-            </p>
-          </FadeIn>
+          {/* CSS entrance (not FadeIn) so the h1/LCP paints before hydration */}
+          <span
+            className="inline-block text-sm font-semibold uppercase tracking-wider text-white/50 font-display mb-4 animate-hero-rise"
+            style={{ ["--rise-duration" as string]: "0.5s", ["--rise-delay" as string]: "0.1s" }}
+          >
+            Service
+          </span>
+          <h1
+            className="text-[clamp(2rem,4.5vw,3.2rem)] font-bold text-white font-display leading-[1.15] animate-hero-rise"
+            style={{ ["--rise-duration" as string]: "0.5s", ["--rise-delay" as string]: "0.2s" }}
+          >
+            {service.name}
+          </h1>
+          <p
+            className="mt-4 text-base font-normal text-white/75 max-w-[580px] mx-auto leading-relaxed animate-hero-rise"
+            style={{ ["--rise-duration" as string]: "0.5s", ["--rise-delay" as string]: "0.3s" }}
+          >
+            {service.tagline}
+          </p>
         </div>
       </section>
 

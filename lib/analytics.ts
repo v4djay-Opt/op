@@ -33,7 +33,12 @@ export type CampaignEvent =
   | "lead_form_submit_success"
   | "whatsapp_click"
   | "phone_click"
-  | "faq_expand";
+  | "faq_expand"
+  /* Sitewide events (components/seo/SiteAnalytics.tsx, app/contact/page.tsx) */
+  | "contact_form_submit_success"
+  | "consultation_click"
+  | "blog_cta_click"
+  | "blog_to_service_click";
 
 export function trackEvent(event: CampaignEvent, params: Record<string, string | number | boolean> = {}): void {
   if (typeof window === "undefined") return;

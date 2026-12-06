@@ -231,13 +231,17 @@ export function Testimonials() {
               <button
                 key={i}
                 onClick={() => goTo(i)}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  i === centerIndex
-                    ? "w-6 bg-accent"
-                    : "w-2 bg-border hover:bg-muted"
-                }`}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
                 aria-label={`Go to testimonial ${i + 1}`}
-              />
+              >
+                <span
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    i === centerIndex
+                      ? "w-6 bg-accent"
+                      : "w-2 bg-border hover:bg-muted"
+                  }`}
+                />
+              </button>
             ))}
           </div>
 

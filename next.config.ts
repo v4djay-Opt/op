@@ -74,7 +74,7 @@ const nextConfig: NextConfig = {
               "img-src 'self' data: https:",
               "font-src 'self' data:",
               "frame-src https://cal.com https://www.google.com https://checkout.razorpay.com https://www.googletagmanager.com",
-              "connect-src 'self' https://api.razorpay.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://connect.facebook.net https://www.facebook.com",
+              "connect-src 'self' https://api.razorpay.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://googleads.g.doubleclick.net https://www.google.com https://connect.facebook.net https://www.facebook.com",
               "frame-ancestors 'self'",
             ].join("; "),
           },

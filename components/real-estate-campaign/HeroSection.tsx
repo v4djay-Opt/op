@@ -1,11 +1,13 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 import { HERO } from "@/lib/data/real-estate-content";
 import { useEnquiry } from "./EnquiryContext";
 
+/* Entrance animations are CSS-driven (.animate-hero-rise) so the h1 — the
+ * page LCP element — paints at first render instead of waiting for client
+ * hydration. Timings mirror the previous framer-motion choreography. */
 export function HeroSection() {
   const { openModal } = useEnquiry();
 
@@ -33,50 +35,55 @@ export function HeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
           {/* Copy */}
           <div className="text-center lg:text-left">
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="mb-5 text-xs font-semibold tracking-[0.2em] uppercase text-accent"
+            <p
+              className="mb-5 text-xs font-semibold tracking-[0.2em] uppercase text-accent animate-hero-rise"
+              style={{
+                ["--rise-distance" as string]: "16px",
+                ["--rise-duration" as string]: "0.5s",
+              }}
             >
               {HERO.eyebrow}
-            </motion.p>
+            </p>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 32 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
-              className="font-display font-bold text-text leading-[1.12] text-[32px] md:text-[clamp(2.2rem,4.5vw,3.6rem)]"
+            <h1
+              className="font-display font-bold text-text leading-[1.12] text-[32px] md:text-[clamp(2.2rem,4.5vw,3.6rem)] animate-hero-rise"
+              style={{ ["--rise-distance" as string]: "32px" }}
             >
               {HERO.titleA}{" "}
               <em className="text-accent" style={{ fontStyle: "italic" }}>
                 {HERO.titleAccent}
               </em>
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.25, duration: 0.6 }}
-              className="mt-5 text-base md:text-lg text-text-secondary max-w-xl mx-auto lg:mx-0 leading-relaxed"
+            <p
+              className="mt-5 text-base md:text-lg text-text-secondary max-w-xl mx-auto lg:mx-0 leading-relaxed animate-hero-rise"
+              style={{
+                ["--rise-distance" as string]: "20px",
+                ["--rise-duration" as string]: "0.6s",
+                ["--rise-delay" as string]: "0.25s",
+              }}
             >
               {HERO.description}
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35, duration: 0.6 }}
-              className="mt-5 inline-flex items-center gap-2 rounded-full bg-highlight-light border border-highlight/40 px-4 py-1.5"
+            <div
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-highlight-light border border-highlight/40 px-4 py-1.5 animate-hero-rise"
+              style={{
+                ["--rise-distance" as string]: "20px",
+                ["--rise-duration" as string]: "0.6s",
+                ["--rise-delay" as string]: "0.35s",
+              }}
             >
               <span className="text-sm font-semibold text-[#8a6116]">{HERO.priceLabel}</span>
-            </motion.div>
+            </div>
 
-            <motion.ul
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.45, duration: 0.6 }}
-              className="mt-6 space-y-2.5 max-w-md mx-auto lg:mx-0 text-left"
+            <ul
+              className="mt-6 space-y-2.5 max-w-md mx-auto lg:mx-0 text-left animate-hero-rise"
+              style={{
+                ["--rise-distance" as string]: "20px",
+                ["--rise-duration" as string]: "0.6s",
+                ["--rise-delay" as string]: "0.45s",
+              }}
             >
               {HERO.benefits.map((b) => (
                 <li key={b} className="flex items-start gap-3 text-sm text-text-secondary">
@@ -84,13 +91,15 @@ export function HeroSection() {
                   {b}
                 </li>
               ))}
-            </motion.ul>
+            </ul>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.55, duration: 0.6 }}
-              className="mt-8 flex flex-col sm:flex-row items-center lg:items-start lg:justify-start justify-center gap-4"
+            <div
+              className="mt-8 flex flex-col sm:flex-row items-center lg:items-start lg:justify-start justify-center gap-4 animate-hero-rise"
+              style={{
+                ["--rise-distance" as string]: "20px",
+                ["--rise-duration" as string]: "0.6s",
+                ["--rise-delay" as string]: "0.55s",
+              }}
             >
               <button
                 onClick={() => openModal(undefined, "hero")}
@@ -105,15 +114,16 @@ export function HeroSection() {
               >
                 {HERO.secondaryCta}
               </a>
-            </motion.div>
+            </div>
           </div>
 
           {/* Visual — browser + phone mockups */}
-          <motion.div
-            initial={{ opacity: 0, y: 32 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
-            className="relative mx-auto w-full max-w-lg lg:max-w-none"
+          <div
+            className="relative mx-auto w-full max-w-lg lg:max-w-none animate-hero-rise"
+            style={{
+              ["--rise-distance" as string]: "32px",
+              ["--rise-delay" as string]: "0.3s",
+            }}
           >
             <div className="relative">
               {/* Desktop browser mockup */}
@@ -151,7 +161,7 @@ export function HeroSection() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

@@ -115,7 +115,8 @@ export default async function IndustryPage({
         <div className="absolute -bottom-16 -right-16 h-[350px] w-[350px] blob-2 pointer-events-none animate-blob-float-delayed" style={{ background: "rgba(255,255,255,0.03)" }} />
         <div className="absolute top-10 right-1/3 h-[180px] w-[180px] rounded-full pointer-events-none animate-blob-float" style={{ background: "rgba(255,255,255,0.025)", animationDelay: "1.5s" }} />
         <div className="relative z-10 mx-auto max-w-4xl text-center">
-          <FadeIn>
+          {/* CSS entrance (not FadeIn) so the h1/LCP paints before hydration */}
+          <div className="animate-hero-rise" style={{ ["--rise-duration" as string]: "0.5s" }}>
             <span className="inline-block text-sm font-semibold uppercase tracking-wider text-white/50 font-display mb-4 mt-4">
               Industry
             </span>
@@ -125,7 +126,7 @@ export default async function IndustryPage({
             <p className="mt-4 text-base font-normal text-white/75 max-w-[580px] mx-auto leading-relaxed">
               {industry.tagline}
             </p>
-          </FadeIn>
+          </div>
         </div>
       </section>
 

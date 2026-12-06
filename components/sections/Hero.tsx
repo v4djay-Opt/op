@@ -1,9 +1,9 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+/* Entrance animations are CSS-driven (.animate-hero-rise) so the h1 — the
+ * page LCP element — paints at first render instead of waiting for client
+ * hydration. Timings mirror the previous framer-motion choreography. */
 export function Hero() {
   return (
     <section className="relative flex min-h-[85vh] flex-col items-center justify-center overflow-hidden px-4 pt-24 pb-20">
@@ -35,46 +35,49 @@ export function Hero() {
       <div className="relative z-10 flex flex-col items-center text-center max-w-3xl mx-auto">
 
         {/* Eyebrow label */}
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="mb-5 text-xs font-semibold tracking-[0.2em] uppercase text-accent"
-          style={{ fontFamily: "var(--font-dm-sans)" }}
+        <p
+          className="mb-5 text-xs font-semibold tracking-[0.2em] uppercase text-accent animate-hero-rise"
+          style={{
+            fontFamily: "var(--font-dm-sans)",
+            ["--rise-distance" as string]: "16px",
+            ["--rise-duration" as string]: "0.5s",
+          }}
         >
           Building Digital Solutions Since 2019
-        </motion.p>
+        </p>
 
         {/* Heading */}
-        <motion.h1
-          initial={{ opacity: 0, y: 32 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
-          className="font-display font-bold text-text leading-[1.12] text-[32px] md:text-[clamp(2.4rem,6vw,4.25rem)]"
+        <h1
+          className="font-display font-bold text-text leading-[1.12] text-[32px] md:text-[clamp(2.4rem,6vw,4.25rem)] animate-hero-rise"
+          style={{ ["--rise-distance" as string]: "32px" }}
         >
           We Build Digital Experiences That{" "}
           <em className="text-accent" style={{ fontStyle: "italic" }}>
             Move Businesses Forward
           </em>
-        </motion.h1>
+        </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.25, duration: 0.6 }}
-          className="mt-6 text-base md:text-lg text-text-secondary max-w-xl leading-relaxed"
+        <p
+          className="mt-6 text-base md:text-lg text-text-secondary max-w-xl leading-relaxed animate-hero-rise"
+          style={{
+            ["--rise-distance" as string]: "20px",
+            ["--rise-duration" as string]: "0.6s",
+            ["--rise-delay" as string]: "0.25s",
+          }}
         >
           Optimax Studio delivers professional websites, custom web
           applications and business-focused digital solutions — with
           experience spanning 250+ websites and 8+ large-scale applications.
-        </motion.p>
+        </p>
 
         {/* CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.6 }}
-          className="mt-8 flex flex-col sm:flex-row items-center gap-4"
+        <div
+          className="mt-8 flex flex-col sm:flex-row items-center gap-4 animate-hero-rise"
+          style={{
+            ["--rise-distance" as string]: "20px",
+            ["--rise-duration" as string]: "0.6s",
+            ["--rise-delay" as string]: "0.4s",
+          }}
         >
           <Link
             href="/contact"
@@ -89,24 +92,22 @@ export function Hero() {
           >
             Explore Our Services
           </Link>
-        </motion.div>
+        </div>
       </div>
 
       {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 0.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5"
+      <div
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 animate-hero-rise"
+        style={{
+          ["--rise-distance" as string]: "0px",
+          ["--rise-duration" as string]: "0.5s",
+          ["--rise-delay" as string]: "1.2s",
+        }}
       >
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-          className="w-6 h-10 rounded-full border-2 border-muted/40 flex items-start justify-center pt-2"
-        >
-          <motion.div className="w-1.5 h-1.5 rounded-full bg-muted/60" />
-        </motion.div>
-      </motion.div>
+        <div className="w-6 h-10 rounded-full border-2 border-muted/40 flex items-start justify-center pt-2 animate-bob">
+          <div className="w-1.5 h-1.5 rounded-full bg-muted/60" />
+        </div>
+      </div>
     </section>
   );
 }

@@ -116,7 +116,7 @@ export function BlogPreview({ posts }: BlogPreviewProps) {
                         <span className="text-xs text-muted">
                           {formatDate(post.publishedAt)}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-sm font-semibold text-accent/60 transition-all group-hover:text-accent">
+                        <span className="inline-flex items-center gap-1 text-sm font-semibold text-accent transition-all group-hover:text-accent-hover">
                           Read
                           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                         </span>
@@ -153,18 +153,22 @@ export function BlogPreview({ posts }: BlogPreviewProps) {
 
         {/* Dot indicators */}
         {posts.length > cardsPerView && (
-          <div className="mt-8 flex items-center justify-center gap-2">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
             {Array.from({ length: maxIndex + 1 }).map((_, i) => (
               <button
                 key={i}
                 onClick={() => goTo(i)}
                 aria-label={`Go to slide ${i + 1}`}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  i === currentIndex
-                    ? "w-6 bg-accent"
-                    : "w-2 bg-accent/20 hover:bg-accent/40"
-                }`}
-              />
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
+              >
+                <span
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    i === currentIndex
+                      ? "w-6 bg-accent"
+                      : "w-2 bg-accent/20 hover:bg-accent/40"
+                  }`}
+                />
+              </button>
             ))}
           </div>
         )}

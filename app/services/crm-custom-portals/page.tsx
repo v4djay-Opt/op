@@ -286,21 +286,21 @@ export default function CRMPage() {
         <div className="absolute -bottom-16 -right-16 h-[350px] w-[350px] blob-2 pointer-events-none animate-blob-float-delayed" style={{ background: "rgba(255,255,255,0.03)" }} />
         <div className="absolute top-10 right-1/3 h-[180px] w-[180px] rounded-full pointer-events-none animate-blob-float" style={{ background: "rgba(255,255,255,0.025)", animationDelay: "1.5s" }} />
         <div className="relative z-10 mx-auto max-w-4xl text-center">
-          <FadeIn delay={0.1}>
+          <div className="animate-hero-rise" style={{ ["--rise-duration" as string]: "0.5s", ["--rise-delay" as string]: "0.1s" }}>
             <span className="inline-block text-sm font-semibold uppercase tracking-wider text-white/50 font-display mb-4 mt-2">
               CRM & Custom Portals
             </span>
-          </FadeIn>
-          <FadeIn delay={0.2}>
+          </div>
+          <div className="animate-hero-rise" style={{ ["--rise-duration" as string]: "0.5s", ["--rise-delay" as string]: "0.2s" }}>
             <h1 className="text-[clamp(2rem,4.5vw,3.4rem)] font-bold text-white font-display leading-[1.12]">
               Custom Applications Built for Real Business Requirements
             </h1>
-          </FadeIn>
-          <FadeIn delay={0.3}>
+          </div>
+          <div className="animate-hero-rise" style={{ ["--rise-duration" as string]: "0.5s", ["--rise-delay" as string]: "0.3s" }}>
             <p className="mt-5 text-base font-normal text-white/75 max-w-[600px] mx-auto leading-relaxed">
               Custom web applications, CRM solutions and business portals designed around your workflows — backed by team experience delivering 8+ large-scale applications.
             </p>
-          </FadeIn>
+          </div>
           <FadeIn delay={0.4}>
             <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
               <a

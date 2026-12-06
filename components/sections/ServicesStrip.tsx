@@ -289,6 +289,7 @@ export const ServicesStrip = memo(function ServicesStrip() {
                       onMouseLeave={e => (e.currentTarget.style.background = "#1a4a3a")}
                     >
                       Learn More
+                      <span className="sr-only">about {service.title}</span>
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </Link>
                   </div>
@@ -347,11 +348,15 @@ export const ServicesStrip = memo(function ServicesStrip() {
               <button
                 key={i}
                 onClick={() => setMobileIndex(i)}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  i === mobileIndex ? "w-6 bg-accent" : "w-2 bg-border"
-                }`}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
                 aria-label={`Go to service ${i + 1}`}
-              />
+              >
+                <span
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    i === mobileIndex ? "w-6 bg-accent" : "w-2 bg-border"
+                  }`}
+                />
+              </button>
             ))}
           </div>
 
@@ -424,7 +429,7 @@ export const ServicesStrip = memo(function ServicesStrip() {
                       className="flex items-center justify-between w-full px-5 py-3.5 text-sm font-semibold text-white transition-all group"
                       style={{ background: "#1a4a3a" }}
                     >
-                      <span>Learn More</span>
+                      <span>Learn More<span className="sr-only"> about {service.title}</span></span>
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </Link>
                   </div>
