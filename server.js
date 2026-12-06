@@ -5,7 +5,7 @@ const next = require("next");
 const path = require("path");
 
 const dev = process.env.NODE_ENV !== "production";
-const hostname = "0.0.0.0";
+const hostname = "::"; // dual-stack: accepts IPv4 + IPv6 (localhost resolves to ::1 first on macOS)
 const port = parseInt(process.env.PORT || "3000", 10);
 
 const app = next({ dev, hostname, port });
