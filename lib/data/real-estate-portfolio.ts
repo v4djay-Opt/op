@@ -47,6 +47,8 @@ export interface PortfolioProject {
   desktopImage: string;
   mobileImage?: string;
   imageAlt: string;
+  /** Slug of a published case study — renders a "Read Case Study" link. */
+  caseStudySlug?: string;
   projectType: PortfolioProjectType;
   attribution: string;
   featured: boolean;
@@ -69,6 +71,7 @@ const genuineProjects: PortfolioProject[] = realEstateSiteProjects.map((p, i) =>
   category: p.campaignCategory ?? "broker",
   description: p.description,
   websiteUrl: p.live ? p.websiteUrl : "",
+  caseStudySlug: p.caseStudySlug,
   desktopImage: p.desktopImage,
   mobileImage: p.mobileImage,
   imageAlt: p.imageAlt,

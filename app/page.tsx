@@ -14,7 +14,7 @@ import { LocalBusinessSchema } from "@/components/seo/LocalBusinessSchema";
 import { SITE_URL } from "@/lib/site";
 import { publishedPosts } from "@/lib/data/posts";
 import { featuredProjects } from "@/lib/data/portfolio";
-import { publishedCaseStudies } from "@/lib/data/case-studies";
+import { featuredCaseStudies } from "@/lib/data/case-studies";
 import { homeFaqs } from "@/lib/data/faqs";
 import type { CaseStudyCard } from "@/components/sections/CaseStudies";
 import type { Metadata } from "next";
@@ -64,11 +64,11 @@ const jsonLd = {
 };
 
 export default function Home() {
-  const cases: CaseStudyCard[] = publishedCaseStudies.map((c) => ({
+  const cases: CaseStudyCard[] = featuredCaseStudies.map((c) => ({
     client: c.client,
     industry: c.industry,
-    result: c.result,
-    metric: c.metric,
+    result: c.result ?? "",
+    metric: c.metric ?? "",
     description: c.description,
     href: `/case-studies/${c.slug}`,
     image: c.image,

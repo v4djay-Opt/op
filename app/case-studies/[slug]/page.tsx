@@ -60,7 +60,9 @@ export default async function CaseStudyDetailPage({
     "@graph": [
       {
         "@type": "Article",
-        headline: `${cs.client} Case Study — ${cs.result} ${cs.metric}`,
+        headline: cs.result
+          ? `${cs.client} Case Study — ${cs.result} ${cs.metric}`
+          : cs.title || `${cs.client} Case Study`,
         author: { "@type": "Organization", name: "Optimax Studio" },
         publisher: {
           "@type": "Organization",
@@ -118,7 +120,7 @@ export default async function CaseStudyDetailPage({
         <div className="absolute top-10 right-1/3 h-[180px] w-[180px] rounded-full pointer-events-none animate-blob-float" style={{ background: "rgba(255,255,255,0.025)", animationDelay: "1.5s" }} />
         <div className="relative z-10 mx-auto max-w-4xl">
           <FadeIn>
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex flex-wrap items-center justify-between gap-y-2 mb-4">
               <span className="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white/80">
                 {cs.industry}
               </span>
@@ -130,19 +132,28 @@ export default async function CaseStudyDetailPage({
               {cs.client} Case Study
             </h1>
             <p className="mt-4 text-base font-normal text-white/75 max-w-[580px] leading-relaxed">
-              How we achieved {cs.result?.toLowerCase() ?? ""} {cs.metric?.toLowerCase() ?? ""} in{" "}
-              {cs.heroMetrics?.[0]?.value || "record time"}.
+              {cs.result
+                ? `How we achieved ${cs.result.toLowerCase()} ${cs.metric?.toLowerCase() ?? ""} in ${cs.heroMetrics?.[0]?.value || "record time"}.`
+                : cs.description}
             </p>
+            {cs.attribution && (
+              <span className="mt-4 inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white/70">
+                Team&rsquo;s Previous Work
+              </span>
+            )}
 
-            {/* Metric row — main + 2 extra */}
+            {/* Metric row — shown only when verifiable metrics exist */}
+            {(cs.result || (cs.heroMetrics && cs.heroMetrics.length > 0)) && (
             <div className="mt-6 flex flex-wrap items-center gap-4 md:gap-6">
-              <div className="flex items-center gap-2">
-                <TrendingUp className="h-5 w-5 text-white/70" />
-                <span className="text-xl font-bold text-white font-display">
-                  {cs.result}
-                </span>
-                <span className="text-sm text-white/60">{cs.metric}</span>
-              </div>
+              {cs.result && (
+                <div className="flex items-center gap-2">
+                  <TrendingUp className="h-5 w-5 text-white/70" />
+                  <span className="text-xl font-bold text-white font-display">
+                    {cs.result}
+                  </span>
+                  <span className="text-sm text-white/60">{cs.metric}</span>
+                </div>
+              )}
               {cs.heroMetrics?.map((m) => (
                 <div
                   key={m.label}
@@ -155,6 +166,20 @@ export default async function CaseStudyDetailPage({
                 </div>
               ))}
             </div>
+            )}
+
+            {/* Live website link */}
+            {cs.websiteUrl && (
+              <a
+                href={cs.websiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#1a4a3a] transition-all hover:bg-white/90"
+              >
+                Visit Live Website
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            )}
           </FadeIn>
         </div>
       </section>
@@ -215,6 +240,19 @@ export default async function CaseStudyDetailPage({
               </p>
             </FadeIn>
 
+            {/* Project Overview */}
+            {cs.overviewHtml && (
+              <FadeIn className="mb-12">
+                <h2 className="text-2xl font-bold text-text font-display mb-4">
+                  Project Overview
+                </h2>
+                <div
+                  className="prose max-w-none"
+                  dangerouslySetInnerHTML={{ __html: cs.overviewHtml }}
+                />
+              </FadeIn>
+            )}
+
             {/* The Challenge */}
             {cs.challengeHtml && (
               <FadeIn className="mb-12">
@@ -258,7 +296,7 @@ export default async function CaseStudyDetailPage({
             {cs.results && cs.results.length > 0 && (
               <FadeIn className="mb-12">
                 <h2 className="text-2xl font-bold text-text font-display mb-6">
-                  The Results
+                  What Was Delivered
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   {cs.results.map((r) => (
@@ -277,6 +315,99 @@ export default async function CaseStudyDetailPage({
                       </span>
                     </div>
                   ))}
+                </div>
+              </FadeIn>
+            )}
+
+            {/* Key Website Features */}
+            {cs.keyFeatures && cs.keyFeatures.length > 0 && (
+              <FadeIn className="mb-12">
+                <h2 className="text-2xl font-bold text-text font-display mb-6">
+                  Key Website Features
+                </h2>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {cs.keyFeatures.map((f) => (
+                    <li
+                      key={f}
+                      className="flex items-start gap-2.5 rounded-xl border border-border bg-white p-4 text-sm text-text-secondary"
+                    >
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent text-[10px] font-bold">
+                        ✓
+                      </span>
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              </FadeIn>
+            )}
+
+            {/* Technology + Deliverables */}
+            {(cs.techStack?.length || cs.deliverables?.length) && (
+              <FadeIn className="mb-12">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {cs.techStack && cs.techStack.length > 0 && (
+                    <div className="rounded-xl border border-border bg-white p-6 shadow-card">
+                      <h2 className="text-lg font-bold text-text font-display mb-4">
+                        Technology Stack
+                      </h2>
+                      <div className="flex flex-wrap gap-2">
+                        {cs.techStack.map((t) => (
+                          <span
+                            key={t}
+                            className="rounded-full bg-accent-light px-3 py-1.5 text-xs font-semibold text-accent"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {cs.deliverables && cs.deliverables.length > 0 && (
+                    <div className="rounded-xl border border-border bg-white p-6 shadow-card">
+                      <h2 className="text-lg font-bold text-text font-display mb-4">
+                        Deliverables
+                      </h2>
+                      <ul className="space-y-2">
+                        {cs.deliverables.map((d) => (
+                          <li key={d} className="flex items-start gap-2 text-sm text-text-secondary">
+                            <span className="text-accent">•</span>
+                            {d}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              </FadeIn>
+            )}
+
+            {/* Desktop + Mobile previews */}
+            {(cs.image || cs.mobileImage) && (
+              <FadeIn className="mb-12">
+                <h2 className="text-2xl font-bold text-text font-display mb-6">
+                  Website Preview
+                </h2>
+                <div className="flex flex-col sm:flex-row items-start gap-6">
+                  {cs.image && (
+                    <div className="relative w-full sm:flex-1 aspect-[16/10] rounded-xl overflow-hidden border border-border shadow-card">
+                      <Image
+                        src={cs.image}
+                        alt={cs.imageAlt || `${cs.client} desktop screenshot`}
+                        fill
+                        className="object-cover object-top"
+                      />
+                    </div>
+                  )}
+                  {cs.mobileImage && (
+                    <div className="relative w-40 shrink-0 aspect-[390/844] rounded-2xl overflow-hidden border border-border shadow-card mx-auto sm:mx-0">
+                      <Image
+                        src={cs.mobileImage}
+                        alt={`${cs.client} mobile screenshot`}
+                        fill
+                        className="object-cover object-top"
+                      />
+                    </div>
+                  )}
                 </div>
               </FadeIn>
             )}
@@ -372,7 +503,7 @@ export default async function CaseStudyDetailPage({
                 <FadeIn>
                   <div className="rounded-2xl border border-border bg-white p-6 shadow-card">
                     <h3 className="text-sm font-bold uppercase tracking-wider text-text mb-4 font-display">
-                      Key Results
+                      Delivered
                     </h3>
                     <div className="space-y-3">
                       {cs.results.slice(0, 3).map((r) => (
@@ -397,6 +528,20 @@ export default async function CaseStudyDetailPage({
                   </span>
                 </div>
               </FadeIn>
+
+              {/* Portfolio cross-link */}
+              {cs.portfolioSlug && (
+                <FadeIn>
+                  <Link
+                    href={`/portfolio#${cs.portfolioSlug}`}
+                    className="block rounded-2xl border border-border bg-white p-6 shadow-card text-center transition-all hover:border-accent/30 hover:shadow-lg"
+                  >
+                    <span className="text-sm font-semibold text-accent">
+                      View this project in the portfolio →
+                    </span>
+                  </Link>
+                </FadeIn>
+              )}
             </div>
           </aside>
 

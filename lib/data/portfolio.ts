@@ -40,6 +40,8 @@ export interface SiteProject {
   projectType: "team-previous-work";
   /** Real-estate projects only — maps onto the campaign portfolio filter. */
   campaignCategory?: PortfolioCategoryId;
+  /** Slug of the matching entry in lib/data/case-studies.ts, if published. */
+  caseStudySlug?: string;
   featured: boolean;
   sortOrder: number;
 }
@@ -58,6 +60,7 @@ export const siteProjects: SiteProject[] = [
   {
     id: "inoovate-home-interior",
     slug: "inoovate-home-interior",
+    caseStudySlug: "inoovate-home-interior-website",
     title: "Inoovate Home Interior",
     category: "interior-design",
     industry: "Interior Design",
@@ -94,6 +97,7 @@ export const siteProjects: SiteProject[] = [
   {
     id: "dream-home-interio",
     slug: "dream-home-interio",
+    caseStudySlug: "dream-home-interio-website",
     title: "Dream Home Interio",
     category: "interior-design",
     industry: "Interior Design",
@@ -132,6 +136,7 @@ export const siteProjects: SiteProject[] = [
   {
     id: "shree-ganesh-realty",
     slug: "shree-ganesh-realty",
+    caseStudySlug: "shree-ganesh-realty-brand",
     title: "Shree Ganesh Realty",
     category: "real-estate",
     industry: "Real Estate",
@@ -151,6 +156,7 @@ export const siteProjects: SiteProject[] = [
   {
     id: "palm-city-haridwar",
     slug: "palm-city-haridwar",
+    caseStudySlug: "palm-city-haridwar-plots",
     title: "Palm City Haridwar",
     category: "real-estate",
     industry: "Real Estate",
@@ -188,6 +194,7 @@ export const siteProjects: SiteProject[] = [
   {
     id: "vantara-farms",
     slug: "vantara-farms",
+    caseStudySlug: "vantara-farms-landing",
     title: "Vantara Farms",
     category: "real-estate",
     industry: "Real Estate",
@@ -207,6 +214,7 @@ export const siteProjects: SiteProject[] = [
   {
     id: "urban-roots-realty",
     slug: "urban-roots-realty",
+    caseStudySlug: "urban-roots-realty-portal",
     title: "Urban Roots Realty",
     category: "real-estate",
     industry: "Real Estate",
@@ -226,6 +234,7 @@ export const siteProjects: SiteProject[] = [
   {
     id: "wave-india-realty",
     slug: "wave-india-realty",
+    caseStudySlug: "wave-india-realty-portal",
     title: "Wave India Realty",
     category: "real-estate",
     industry: "Real Estate",
@@ -245,6 +254,7 @@ export const siteProjects: SiteProject[] = [
   {
     id: "viha-realtors",
     slug: "viha-realtors",
+    caseStudySlug: "viha-realtors-website",
     title: "VIHA Realtors",
     category: "real-estate",
     industry: "Real Estate",
@@ -264,6 +274,7 @@ export const siteProjects: SiteProject[] = [
   {
     id: "investors-first",
     slug: "investors-first",
+    caseStudySlug: "investors-first-portal",
     title: "Investors First",
     category: "real-estate",
     industry: "Real Estate",
@@ -357,6 +368,7 @@ export const siteProjects: SiteProject[] = [
   {
     id: "gemfusions",
     slug: "gemfusions",
+    caseStudySlug: "gemfusions-store",
     title: "GemFusions",
     category: "business",
     industry: "E-commerce",

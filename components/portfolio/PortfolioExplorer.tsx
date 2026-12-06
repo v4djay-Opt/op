@@ -101,7 +101,7 @@ export function PortfolioExplorer({ projects }: { projects: SiteProject[] }) {
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((project) => (
           <FadeIn key={project.id}>
-            <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-card transition-all hover:-translate-y-1 hover:shadow-card-hover">
+            <article id={project.slug} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-card transition-all hover:-translate-y-1 hover:shadow-card-hover scroll-mt-24">
               {/* Screenshot */}
               <button
                 type="button"

@@ -24,8 +24,8 @@ export function SelectedWork({ projects }: { projects: SiteProject[] }) {
           description="A selection of live projects delivered by our team across real estate, interior design, e-commerce and services."
         />
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {projects.slice(0, 8).map((project) => (
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.slice(0, 6).map((project) => (
             <FadeIn key={project.id}>
               <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-card transition-all hover:-translate-y-1 hover:shadow-card-hover">
                 <a

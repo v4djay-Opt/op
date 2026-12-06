@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { ExternalLink, Eye, Star } from "lucide-react";
+import { ExternalLink, Eye, Star, FileText } from "lucide-react";
+import Link from "next/link";
 import {
   PORTFOLIO_CATEGORIES,
   PORTFOLIO_TYPE_BADGE,
@@ -99,6 +100,15 @@ export function PortfolioCard({ project, onPreview }: PortfolioCardProps) {
           {project.description}
         </p>
 
+        {project.caseStudySlug && (
+          <Link
+            href={`/case-studies/${project.caseStudySlug}`}
+            className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline"
+          >
+            <FileText className="h-3.5 w-3.5" />
+            Read Case Study
+          </Link>
+        )}
         <div className="mt-4 flex items-center gap-3">
           {project.websiteUrl && (
             <a

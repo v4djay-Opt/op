@@ -42,13 +42,15 @@ function CaseCard({ c, index }: { c: CaseStudyCard; index: number }) {
         <span className="absolute top-3 left-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 backdrop-blur-sm text-xs font-bold text-accent shadow-sm">
           {String(index + 1).padStart(2, "0")}
         </span>
-        {/* Result stat bottom-right */}
-        <div className="absolute bottom-3 right-3 rounded-xl bg-white/95 backdrop-blur-sm px-3 py-2 shadow-md text-right">
-          <div className="text-lg font-extrabold text-accent font-display leading-none">
-            {c.result}<span className="text-sm font-semibold">+</span>
+        {/* Result stat bottom-right — only when a verifiable metric exists */}
+        {c.result && (
+          <div className="absolute bottom-3 right-3 rounded-xl bg-white/95 backdrop-blur-sm px-3 py-2 shadow-md text-right">
+            <div className="text-lg font-extrabold text-accent font-display leading-none">
+              {c.result}
+            </div>
+            <div className="text-[10px] text-muted leading-tight mt-0.5">{c.metric}</div>
           </div>
-          <div className="text-[10px] text-muted leading-tight mt-0.5">{c.metric}</div>
-        </div>
+        )}
       </div>
 
       {/* Content */}

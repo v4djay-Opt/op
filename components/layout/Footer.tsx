@@ -248,6 +248,7 @@ export function Footer() {
                 { label: "About Us", href: "/about" },
                 { label: "Blog", href: "/blog" },
                 { label: "Portfolio", href: "/portfolio" },
+                { label: "Case Studies", href: "/case-studies" },
                 { label: "Pricing", href: "/pricing" },
                 { label: "Contact", href: "/contact" },
                 { label: "Careers", href: "/careers" },

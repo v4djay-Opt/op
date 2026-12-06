@@ -16,6 +16,8 @@ import {
   Sofa,
   ShoppingBag,
   Briefcase,
+  FolderOpen,
+  FileText,
 } from "lucide-react";
 import { NavDropdown } from "@/components/ui/NavDropdown";
 import { isCampaignPath } from "@/lib/site";
@@ -40,12 +42,15 @@ const industryItems = [
   { label: "Corporate", href: "/industries/corporate", description: "Internal portals, workflows & executive dashboards", icon: Briefcase },
 ];
 
-/* Blog is live with the first published batch; Case Studies stays hidden
- * until approved case studies exist. */
+const ourWorkItems = [
+  { label: "Portfolio", href: "/portfolio", description: "Selected work and previous team projects", icon: FolderOpen },
+  { label: "Case Studies", href: "/case-studies", description: "In-depth looks at delivered projects", icon: FileText },
+];
+
+/* Blog is live with the first published batch. */
 const plainLinks = [
   { label: "Home", href: "/" },
   { label: "Blog", href: "/blog" },
-  { label: "Portfolio", href: "/portfolio" },
   { label: "Pricing", href: "/pricing" },
   { label: "Contact", href: "/contact" },
 ];
@@ -125,6 +130,12 @@ export function Header() {
                 href="/industries"
                 items={industryItems}
                 columns={2}
+                light={isLight}
+              />
+              <NavDropdown
+                label="Our Work"
+                href="/portfolio"
+                items={ourWorkItems}
                 light={isLight}
               />
 
@@ -305,6 +316,55 @@ export function Header() {
                     >
                       <div className="flex flex-col pb-5" style={{ gap: 14 }}>
                         {industryItems.map((item) => (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            onClick={closeMenu}
+                            className="transition-colors hover:text-white"
+                            style={{
+                              fontSize: 16,
+                              color: "#a8b8a8",
+                              letterSpacing: "0.5px",
+                              lineHeight: 1.5,
+                            }}
+                          >
+                            {item.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              {/* Our Work accordion */}
+              <div style={{ borderTop: "1px solid rgba(255,255,255,0.1)" }}>
+                <button
+                  onClick={() =>
+                    setMobileSubmenu(mobileSubmenu === "our-work" ? null : "our-work")
+                  }
+                  className="flex w-full items-center justify-between font-semibold font-display transition-opacity hover:opacity-70"
+                  style={{ fontSize: 28, color: "#f5f0e8", padding: "22px 0" }}
+                >
+                  Our Work
+                  <ChevronDown
+                    className={`h-5 w-5 transition-transform duration-300 ${
+                      mobileSubmenu === "our-work" ? "rotate-180" : ""
+                    }`}
+                    style={{ color: "#a8b8a8" }}
+                  />
+                </button>
+                <AnimatePresence>
+                  {mobileSubmenu === "our-work" && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="flex flex-col pb-5" style={{ gap: 14 }}>
+                        {ourWorkItems.map((item) => (
                           <Link
                             key={item.href}
                             href={item.href}

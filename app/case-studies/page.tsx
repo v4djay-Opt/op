@@ -7,7 +7,7 @@ import { CaseStudyGrid } from "./CaseStudyGrid";
 export const metadata: Metadata = {
   title: "Case Studies",
   description:
-    "See how we have helped businesses across industries achieve measurable growth with digital solutions.",
+    "In-depth looks at real websites delivered by the Optimax Studio team — features, technology and delivered capabilities for each project.",
   alternates: { canonical: "/case-studies" },
 };
 
@@ -21,9 +21,9 @@ export default function CaseStudiesPage() {
   return (
     <>
       <PageHero
-        label="Results"
+        label="Case Studies"
         title="Case Studies That Speak for Themselves"
-        subtitle="Real numbers, real businesses, real impact. See how Optimax delivers measurable growth."
+        subtitle="Real websites, real functionality. In-depth looks at projects delivered by the Optimax Studio team."
         green
         breadcrumbs={[{ label: "Case Studies" }]}
       />

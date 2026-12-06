@@ -48,12 +48,14 @@ function FeaturedHeroCard({ cs }: { cs: CaseStudy }) {
 
       {/* Right — content 50% */}
       <div className="flex flex-col flex-1 p-7 md:p-10 justify-center">
-        <div className="mb-4">
-          <div className="text-4xl md:text-5xl font-bold text-accent font-display leading-none">
-            {cs.result}
+        {cs.result && (
+          <div className="mb-4">
+            <div className="text-4xl md:text-5xl font-bold text-accent font-display leading-none">
+              {cs.result}
+            </div>
+            <div className="text-sm text-muted mt-1">{cs.metric}</div>
           </div>
-          <div className="text-sm text-muted mt-1">{cs.metric}</div>
-        </div>
+        )}
 
         <h2 className="text-2xl md:text-3xl font-bold text-text font-display leading-snug group-hover:text-accent transition-colors">
           {cs.client}
@@ -102,10 +104,12 @@ function SmallCard({ cs }: { cs: CaseStudy }) {
 
       {/* Content */}
       <div className="flex flex-col flex-1 p-5">
-        <div className="mb-2">
-          <div className="text-2xl font-bold text-accent font-display leading-none">{cs.result}</div>
-          <div className="text-xs text-muted mt-0.5">{cs.metric}</div>
-        </div>
+        {cs.result && (
+          <div className="mb-2">
+            <div className="text-2xl font-bold text-accent font-display leading-none">{cs.result}</div>
+            <div className="text-xs text-muted mt-0.5">{cs.metric}</div>
+          </div>
+        )}
 
         <h3 className="text-base font-bold text-text font-display leading-snug group-hover:text-accent transition-colors line-clamp-2 mb-1.5">
           {cs.client}
@@ -148,7 +152,7 @@ export function CaseStudyGrid({ cases }: { cases: CaseStudy[] }) {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
           <span className="text-xs font-semibold uppercase tracking-widest text-accent">Case Studies</span>
-          <h2 className="text-2xl md:text-3xl font-bold text-text font-display mt-1">Results That Speak</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-text font-display mt-1">Delivered Work</h2>
         </div>
         <span className="inline-flex items-center self-start rounded-full border border-border bg-white px-4 py-2 text-sm text-muted">
           {filtered.length} case studies
