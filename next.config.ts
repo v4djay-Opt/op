@@ -37,6 +37,11 @@ const nextConfig: NextConfig = {
         destination: "/industries/retail-ecommerce",
         permanent: true,
       },
+      {
+        source: "/industries/e-commerce",
+        destination: "/industries/retail-ecommerce",
+        permanent: true,
+      },
     ];
   },
 
