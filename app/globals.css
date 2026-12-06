@@ -399,6 +399,33 @@ body {
   animation: marquee 240s linear infinite;
 }
 
+/* Footer bento-grid signature marquee — seamless two-group loop */
+@keyframes footer-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.footer-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: footer-marquee 42s linear infinite;
+  will-change: transform;
+}
+
+.footer-marquee-track.footer-marquee-paused {
+  animation-play-state: paused;
+}
+
+@media (max-width: 768px) {
+  .footer-marquee-track {
+    animation-duration: 60s;
+  }
+}
+
 /* Mobile: normal vertical list */
 @media (max-width: 1023px) {
   div.services-stack-grid {
@@ -417,6 +444,7 @@ body {
   .animate-blob-float-delayed,
   .animate-scroll-left,
   .animate-marquee,
+  .footer-marquee-track,
   .animate-hero-rise,
   .animate-bob {
     animation: none;

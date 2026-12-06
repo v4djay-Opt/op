@@ -8,6 +8,7 @@ export const BUSINESS = {
   phoneHref: "tel:+918957079052",
   whatsappNumber: "918957079052",
   email: "hello@optimaxstudio.com",
+  addressLines: ["104, GLS Crown Avenue", "Wazirpur Road, Gurugram — 122505"],
 } as const;
 
 /**
