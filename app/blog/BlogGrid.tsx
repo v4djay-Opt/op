@@ -4,7 +4,7 @@ import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Clock, ArrowUpRight } from 'lucide-react';
-import type { Post } from '@/lib/wordpress/content';
+import type { Post } from '@/lib/data/posts';
 
 function formatDate(dateString: string): string {
   return new Date(dateString).toLocaleDateString('en-US', {
@@ -208,7 +208,7 @@ export function BlogGrid({ posts }: { posts: Post[] }) {
           {rest.length > 0 && (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {rest.map((post) => (
-                <SmallCard key={post.id} post={post} />
+                <SmallCard key={post.slug} post={post} />
               ))}
             </div>
           )}

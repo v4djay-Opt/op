@@ -1,18 +1,19 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import { isCampaignPath } from "@/lib/site";
 import {
   ArrowUpRight,
   Mail,
   Phone,
   MapPin,
   MessageCircle,
-  Send,
 } from "lucide-react";
 
-const TYPEWRITER_TEXT = "\u00a9 2026 Optimax Studio. We create our self.";
+const TYPEWRITER_TEXT = `\u00a9 ${new Date().getFullYear()} Optimax Studio. All rights reserved.`;
 
 function TypewriterCopyright() {
   const [displayed, setDisplayed] = useState("");
@@ -77,6 +78,7 @@ function TypewriterCopyright() {
 }
 
 const services = [
+  { label: "Real Estate Websites", href: "/real-estate-website-development" },
   { label: "Web Design & Development", href: "/services/web-design-development" },
   { label: "Digital Marketing", href: "/services/digital-marketing" },
   { label: "Social Media Management", href: "/services/social-media-management" },
@@ -116,6 +118,11 @@ const socials = [
 ];
 
 export function Footer() {
+  const pathname = usePathname();
+
+  /* Campaign landing pages render their own footer */
+  if (isCampaignPath(pathname)) return null;
+
   return (
     <footer className="relative bg-[#1e5040] border-t border-white/10 overflow-hidden">
       {/* Background Marquee Text */}
@@ -144,7 +151,7 @@ export function Footer() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-8">
         {/* Top section: Brand */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 pb-12 border-b border-white/10">
+        <div className="grid grid-cols-1 gap-12 pb-12 border-b border-white/10">
           {/* Brand */}
           <div className="space-y-5 max-w-md max-md:flex max-md:flex-col max-md:items-center max-md:text-center">
             <Link href="/" className="inline-flex items-center gap-1.5">
@@ -157,8 +164,9 @@ export function Footer() {
               />
             </Link>
             <p className="text-sm leading-relaxed text-white/80 max-md:text-[13px] max-md:max-w-[260px] max-md:mx-auto">
-              We build digital machines that generate revenue. From stunning
-              websites to powerful CRMs — we deliver results.
+              Optimax Studio provides professional website development,
+              custom web applications and digital solutions — backed by team
+              experience in technology since 2019.
             </p>
             <div className="flex items-center gap-3 max-md:gap-4 max-md:justify-center">
               {socials.map((s) => (
@@ -178,35 +186,6 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Newsletter */}
-          <div className="lg:text-right lg:max-w-md lg:ml-auto max-md:hidden">
-            <h3 className="text-lg font-semibold text-white font-display mb-2">
-              Subscribe to Our Newsletter
-            </h3>
-            <p className="text-sm text-white/60 mb-4">
-              Get weekly insights on digital growth, CRM tips, and industry trends.
-            </p>
-            <form
-              action="https://optimaxstudio.us21.list-manage.com/subscribe/post?u=placeholder"
-              method="post"
-              target="_blank"
-              className="flex items-center gap-2"
-            >
-              <input
-                type="email"
-                name="EMAIL"
-                required
-                placeholder="Enter your email"
-                className="flex-1 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-[#c9a84c] focus:outline-none focus:ring-1 focus:ring-[#c9a84c]/30 transition-colors"
-              />
-              <button
-                type="submit"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#c9a84c] px-4 py-2.5 text-sm font-semibold text-[#1a3a2a] transition-all hover:bg-[#e8c96a] shrink-0"
-              >
-                <Send className="h-4 w-4" />
-              </button>
-            </form>
-          </div>
         </div>
 
         {/* Middle section: Services / Industries */}
@@ -268,8 +247,6 @@ export function Footer() {
               {[
                 { label: "About Us", href: "/about" },
                 { label: "Pricing", href: "/pricing" },
-                { label: "Case Studies", href: "/case-studies" },
-                { label: "Blog", href: "/blog" },
                 { label: "Contact", href: "/contact" },
                 { label: "Careers", href: "/careers" },
               ].map((link) => (

@@ -343,3 +343,16 @@ body {
     gap: 1.5rem;
   }
 }
+
+/* Respect reduced-motion preference for decorative CSS animations */
+@media (prefers-reduced-motion: reduce) {
+  .animate-mesh,
+  .animate-float,
+  .animate-float-delayed,
+  .animate-blob-float,
+  .animate-blob-float-delayed,
+  .animate-scroll-left,
+  .animate-marquee {
+    animation: none;
+  }
+}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { PageHero } from "@/components/ui/PageHero";
-import { getCaseStudies } from "@/lib/wordpress/content";
+import { publishedCaseStudies } from "@/lib/data/case-studies";
 import { CaseStudyGrid } from "./CaseStudyGrid";
 
 export const metadata: Metadata = {
@@ -10,8 +11,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/case-studies" },
 };
 
-export default async function CaseStudiesPage() {
-  const cases = await getCaseStudies();
+export default function CaseStudiesPage() {
+  const cases = publishedCaseStudies;
+
+  /* Case studies are deferred to the next phase — the listing stays
+   * hidden until approved case studies exist. */
+  if (!cases.length) notFound();
 
   return (
     <>

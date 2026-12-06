@@ -33,7 +33,7 @@ const steps = [
   {
     title: "Launch & Scale",
     description:
-      "We launch your solution, monitor performance, and continuously optimize for long-term growth and ROI.",
+      "We launch your solution, monitor performance, and stay available to optimize as your business grows.",
   },
 ];
 

@@ -84,7 +84,7 @@ const faqSchema = {
       name: "How long does SEO take to show results?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Most clients see measurable improvements in keyword rankings and organic traffic within 60–90 days. Significant results typically appear by month 3–6 depending on competition and starting baseline.",
+        text: "Timelines vary by competition and starting baseline — most projects see measurable improvement in keyword rankings and organic traffic within a few months of consistent work.",
       },
     },
     {
@@ -108,7 +108,7 @@ const faqSchema = {
       name: "Can you do SEO and website design together for Delhi NCR businesses?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. Optimax Studio combines SEO and web design under one roof. Every site we build ships SEO-ready — schema markup, fast load times, mobile-first code, and proper site structure — so you rank from day one.",
+        text: "Yes. Optimax Studio combines SEO and web design under one roof. Every site we build ships SEO-ready — schema markup, fast load times, mobile-first code, and proper site structure — giving you strong search foundations from day one.",
       },
     },
     {
@@ -144,7 +144,7 @@ const seoServices = [
     icon: MapPin,
     title: "Local SEO & Google Business Profile",
     description:
-      "Rank in the Google 3-Pack for your location. We optimize your Google Business Profile, local citations, and location-based content for Delhi NCR searches.",
+      "Improve your local search visibility. We optimize your Google Business Profile, local citations, and location-based content for Delhi NCR searches.",
   },
   {
     icon: Zap,
@@ -195,14 +195,14 @@ const process = [
     step: 4,
     title: "Build Authority",
     description:
-      "Acquire quality backlinks, monitor SERP rankings, and report measurable organic traffic growth every month.",
+      "Acquire quality backlinks, monitor rankings, and report progress transparently every month.",
   },
 ];
 
 const stats = [
-  { value: "50+", label: "Keywords Ranked for Clients" },
-  { value: "Top 3", label: "Positions Achieved" },
-  { value: "90 Days", label: "To Measurable Results" },
+  { value: "Technical", label: "SEO & Site Health" },
+  { value: "Practical", label: "Search Optimization" },
+  { value: "Transparent", label: "Performance Reporting" },
 ];
 
 const pricing = [
@@ -243,8 +243,8 @@ const pricing = [
     badge: null as string | null,
     description: "Full-stack SEO for competitive industries.",
     features: [
-      "Unlimited keyword targeting",
-      "On-page SEO (unlimited pages)",
+      "Expanded keyword targeting",
+      "On-page SEO per agreed scope",
       "4 blog posts/mo",
       "Backlink building (15 links/mo)",
       "Technical SEO (ongoing)",
@@ -259,7 +259,7 @@ const faqs = [
   {
     question: "How long does SEO take to show results?",
     answer:
-      "Most clients see measurable improvements in keyword rankings and organic traffic within 60–90 days. Significant results typically appear by month 3–6 depending on competition and starting baseline.",
+      "Timelines vary by competition and starting baseline — most projects see measurable improvement in keyword rankings and organic traffic within a few months of consistent work.",
   },
   {
     question: "Do you provide monthly reporting?",
@@ -274,7 +274,7 @@ const faqs = [
   {
     question: "Can you do SEO and website design together for Delhi NCR businesses?",
     answer:
-      "Yes. Optimax Studio combines SEO and web design under one roof. Every site we build ships SEO-ready — schema markup, fast load times, mobile-first code, and proper site structure — so you rank from day one.",
+      "Yes. Optimax Studio combines SEO and web design under one roof. Every site we build ships SEO-ready — schema markup, fast load times, mobile-first code, and proper site structure — giving you strong search foundations from day one.",
   },
   {
     question: "How much do your Search Engine Optimization services cost in Delhi?",
@@ -318,7 +318,7 @@ export default function SEOPage() {
           </FadeIn>
           <FadeIn delay={0.3}>
             <p className="mt-5 text-base font-normal text-white/75 max-w-[600px] mx-auto leading-relaxed">
-              Rank higher, get more traffic, and grow revenue — with transparent, result-driven SEO
+              Practical search optimization to improve discoverability, technical health and organic search foundations
             </p>
           </FadeIn>
           <FadeIn delay={0.4}>
@@ -333,10 +333,10 @@ export default function SEOPage() {
                 <ArrowRight className="h-4 w-4" />
               </a>
               <Link
-                href="/case-studies"
+                href="/contact"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-white/10"
               >
-                See Our Results
+                Discuss Your Project
               </Link>
             </div>
           </FadeIn>
@@ -360,7 +360,7 @@ export default function SEOPage() {
       {/* ── LOCAL SEO TRUST STRIP ── */}
       <div className="border-b border-border bg-surface-alt px-4 py-3">
         <p className="mx-auto max-w-4xl text-center text-sm text-muted">
-          📍 Based in <strong className="text-text">Gurgaon</strong> — serving clients across Delhi NCR, Mumbai, Bangalore, and internationally. In-person or fully remote.
+          📍 Based in <strong className="text-text">Gurgaon</strong> — serving clients across Delhi NCR and India. In-person or fully remote.
         </p>
       </div>
 
@@ -371,7 +371,7 @@ export default function SEOPage() {
           {/* Intro paragraph */}
           <FadeIn>
             <p className="text-lg text-muted leading-relaxed mb-16">
-              Optimax Studio is a full-service <strong>SEO agency in Gurgaon and Delhi NCR</strong> that helps businesses rank higher on Google, drive qualified organic traffic, and convert that traffic into revenue. We work with startups, local businesses, and ecommerce brands across industries to build long-term organic growth — with transparent reporting and no black-hat shortcuts.
+              Optimax Studio is an <strong>SEO agency in Gurgaon and Delhi NCR</strong>. We implement practical search optimization strategies to improve website discoverability, technical health and organic search foundations. We work with startups, local businesses, and ecommerce brands — with transparent reporting and no black-hat shortcuts.
             </p>
           </FadeIn>
 
@@ -382,7 +382,7 @@ export default function SEOPage() {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
-                { title: "Search Engine Rank Improvement From Day One", desc: "Schema markup, sitemap, canonical tags, and mobile-first code built in from the start — zero retrofitting needed after launch." },
+                { title: "Strong Technical Foundations", desc: "Schema markup, sitemap, canonical tags, and mobile-first code built in from the start — less retrofitting needed later." },
                 { title: "Transparent Monthly Reports", desc: "Keyword rankings, organic traffic, domain authority, and conversion — all in a clear, jargon-free report every month." },
                 { title: "Expert SEO Team From Day One", desc: "Your project is handled by in-house SEO specialists in Gurgaon — not outsourced or handed off to junior staff." },
                 { title: "Local & Brand Search Keyword Focus", desc: "Google Business Profile, local citations, and location-page optimization specifically for Delhi NCR searches." },
@@ -431,7 +431,7 @@ export default function SEOPage() {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
-                { title: "We Set Our Own Targets", desc: "Transparent KPIs — keyword targets, traffic goals, and ranking timelines — agreed with you before work starts." },
+                { title: "Agreed Goals & KPIs", desc: "Transparent keyword targets and reporting plans agreed with you before work starts — no guaranteed positions." },
                 { title: "Full-Funnel SEO Execution", desc: "Technical, on-page, off-page, and content strategy all handled internally by one integrated team." },
                 { title: "No Outsourcing", desc: "All SEO work is done by our in-house team in Gurgaon — no white-labelling, no offshore handoffs." },
                 { title: "ROI-First Reporting", desc: "You see rankings, organic traffic growth, and lead impact every month — not vanity metrics." },
@@ -558,7 +558,7 @@ export default function SEOPage() {
           <FadeIn className="mb-16">
             <div className="rounded-2xl bg-[#1a4a3a] px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
-                <p className="font-semibold !text-white font-display text-lg">Ready to start ranking?</p>
+                <p className="font-semibold !text-white font-display text-lg">Ready to improve your search presence?</p>
                 <p className="text-sm !text-white mt-1">We reply within 24 hours. No pushy sales — just a straight conversation.</p>
               </div>
               <a
@@ -580,7 +580,7 @@ export default function SEOPage() {
 
           {/* Bottom CTA */}
           <BottomCTA
-            title="Ready to rank higher on Google?"
+            title="Ready to strengthen your organic search foundations?"
             subtitle="Get a free SEO consultation — no pushy sales, just a straight conversation."
             buttonText="Get Free Consultation"
             href="https://cal.com/optimax-studio"

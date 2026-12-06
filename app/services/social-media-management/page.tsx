@@ -43,7 +43,7 @@ const serviceSchema = {
   "@type": "Service",
   name: "Social Media Management Service",
   description:
-    "End-to-end social media management from content creation to community engagement. We grow your following and turn fans into customers.",
+    "End-to-end social media management from content creation to community engagement — keeping your brand consistent, professional and active.",
   provider: {
     "@type": "Organization",
     name: "Optimax Studio",
@@ -151,7 +151,7 @@ const faqSchema = {
       name: "How soon will I see results?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Most clients see measurable improvement in reach and engagement within the first 30 days. Follower growth and lead generation typically pick up between months 2 and 3.",
+        text: "Results vary by brand, audience, content and consistency. We track reach and engagement from day one and report progress transparently every month.",
       },
     },
   ],
@@ -248,9 +248,9 @@ const process = [
 ];
 
 const stats = [
-  { value: "200%", label: "Avg. Engagement Growth" },
-  { value: "15+", label: "Brands Managed" },
-  { value: "30 Days", label: "To First Results" },
+  { value: "Strategic", label: "Social Media Management" },
+  { value: "Consistent", label: "Content & Publishing" },
+  { value: "Transparent", label: "Performance Reporting" },
 ];
 
 const pricing = [
@@ -324,7 +324,7 @@ const faqs = [
   {
     question: "How soon will I see results?",
     answer:
-      "Most clients see measurable improvement in reach and engagement within the first 30 days. Follower growth and lead generation typically pick up between months 2 and 3.",
+      "Results vary by brand, audience, content and consistency. We track reach and engagement from day one and report progress transparently every month.",
   },
 ];
 
@@ -375,10 +375,10 @@ export default function SocialMediaPage() {
                 <ArrowRight className="h-4 w-4" />
               </a>
               <Link
-                href="/case-studies"
+                href="/contact"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-white/10"
               >
-                View Our Work
+                Discuss Your Project
               </Link>
             </div>
           </FadeIn>
@@ -402,7 +402,7 @@ export default function SocialMediaPage() {
       {/* ── LOCAL SEO TRUST STRIP ── */}
       <div className="border-b border-border bg-surface-alt px-4 py-3">
         <p className="mx-auto max-w-4xl text-center text-sm text-muted">
-          📍 Based in <strong className="text-text">Gurgaon</strong> — serving clients across Delhi NCR, Mumbai, Bangalore, and internationally. In-person or fully remote.
+          📍 Based in <strong className="text-text">Gurgaon</strong> — serving clients across Delhi NCR and India. In-person or fully remote.
         </p>
       </div>
 
@@ -413,7 +413,7 @@ export default function SocialMediaPage() {
           {/* Intro paragraph */}
           <FadeIn>
             <p className="text-lg text-muted leading-relaxed mb-16">
-              Optimax Studio is a full-service <strong>social media management agency in Gurgaon</strong> that builds brand presence, drives engagement, and turns followers into customers. We handle everything — content, Reels, community, and reporting — so you can focus on running your business. Whether you&apos;re a startup, a local business, or a growing brand, we manage your social media as if it were our own.
+              Optimax Studio is a <strong>social media management agency in Gurgaon</strong> that builds a consistent, professional brand presence across your channels. We handle everything — content planning, Reels, community engagement, and reporting — so you can focus on running your business.
             </p>
           </FadeIn>
 
@@ -462,10 +462,10 @@ export default function SocialMediaPage() {
                 Most businesses post inconsistently — a burst of content for a week, then silence for a month. This kills reach and confuses your audience. Social media algorithms reward accounts that show up regularly with quality content. Without a dedicated <strong>social media management service</strong>, you&apos;re invisible to thousands of potential customers who are actively searching for what you offer.
               </p>
               <p className="text-base text-muted leading-relaxed">
-                Your Instagram profile, LinkedIn page, and Facebook reviews are your digital storefront. A well-managed presence builds trust before a single conversation happens. Businesses with active, professional social media accounts convert 3x more leads from the same traffic than those without — that&apos;s why partnering with the right <strong>social media management agency</strong> matters.
+                Your Instagram profile, LinkedIn page, and Facebook reviews are your digital storefront. A well-managed presence builds trust before a single conversation happens — that&apos;s why partnering with the right <strong>social media management agency</strong> matters.
               </p>
               <p className="text-base text-muted leading-relaxed">
-                At Optimax Studio, every piece of content is backed by a strategy: what your audience responds to, when they&apos;re most active, and what moves them from follower to customer. Our clients across Gurgaon, Delhi NCR, and pan-India see measurable results within the first 30 days.
+                At Optimax Studio, every piece of content is backed by a strategy: what your audience responds to, when they&apos;re most active, and what keeps them engaged. We work with businesses across Gurgaon, Delhi NCR and India — with clear monthly reporting on what&apos;s working.
               </p>
             </div>
           </FadeIn>

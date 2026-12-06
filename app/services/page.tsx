@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/PageHero";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { getServices } from "@/lib/wordpress/content";
+import { services } from "@/lib/data/services";
 import {
   ArrowRight,
   Globe,
@@ -27,8 +27,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services" },
 };
 
-export default async function ServicesPage() {
-  const services = await getServices();
+export default function ServicesPage() {
   return (
     <>
       <PageHero

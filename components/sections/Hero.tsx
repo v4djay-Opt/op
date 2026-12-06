@@ -42,7 +42,7 @@ export function Hero() {
           className="mb-5 text-xs font-semibold tracking-[0.2em] uppercase text-accent"
           style={{ fontFamily: "var(--font-dm-sans)" }}
         >
-          Digital Agency Since 2019
+          Building Digital Solutions Since 2019
         </motion.p>
 
         {/* Heading */}
@@ -52,9 +52,9 @@ export function Hero() {
           transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
           className="font-display font-bold text-text leading-[1.12] text-[32px] md:text-[clamp(2.4rem,6vw,4.25rem)]"
         >
-          We Build Digital Machines That{" "}
+          We Build Digital Experiences That{" "}
           <em className="text-accent" style={{ fontStyle: "italic" }}>
-            Generate Revenue
+            Move Businesses Forward
           </em>
         </motion.h1>
 
@@ -64,8 +64,9 @@ export function Hero() {
           transition={{ delay: 0.25, duration: 0.6 }}
           className="mt-6 text-base md:text-lg text-text-secondary max-w-xl leading-relaxed"
         >
-          From stunning websites to powerful CRMs — we deliver results
-          that transform your business into a revenue engine.
+          Optimax Studio delivers professional websites, custom web
+          applications and business-focused digital solutions — with
+          experience spanning 250+ websites and 8+ large-scale applications.
         </motion.p>
 
         {/* CTAs */}
@@ -79,14 +80,14 @@ export function Hero() {
             href="/contact"
             className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-white shadow-md transition-all hover:bg-accent-hover hover:shadow-lg hover:-translate-y-0.5"
           >
-            Start a Free Consultation
+            Discuss Your Project
             <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
-            href="/case-studies"
+            href="/services"
             className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-accent/30 bg-white/70 px-7 py-3.5 text-sm font-medium text-accent backdrop-blur-sm transition-all hover:bg-white hover:border-accent"
           >
-            View Our Work
+            Explore Our Services
           </Link>
         </motion.div>
       </div>

@@ -100,7 +100,7 @@ const faqSchema = {
       name: "How long does CRM development take?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Starter portals are delivered in 2 weeks. Business CRMs take 4 weeks. Enterprise builds are typically 6 weeks depending on scope and integrations.",
+        text: "Timelines are confirmed per project after requirements are mapped. Smaller portal builds are typically delivered within a few weeks; larger CRM and enterprise systems take longer depending on scope and integrations.",
       },
     },
     {
@@ -188,9 +188,9 @@ const process = [
 ];
 
 const stats = [
-  { value: "40%", label: "Admin Time Saved on Average" },
-  { value: "3–6 Wks", label: "Average Delivery Time" },
-  { value: "100%", label: "Custom Built — No Templates" },
+  { value: "8+", label: "Large-Scale Applications" },
+  { value: "Scope-Based", label: "Delivery Timelines" },
+  { value: "100%", label: "Built Around Your Workflow" },
 ];
 
 const pricing = [
@@ -204,7 +204,7 @@ const pricing = [
       "Lead or task tracking module",
       "WhatsApp or email integration",
       "Basic dashboard & reports",
-      "2 weeks delivery",
+      "Estimated 2–3 week delivery",
     ],
     cta: "Get Started",
   },
@@ -218,7 +218,7 @@ const pricing = [
       "Full CRM: leads, pipeline, follow-ups",
       "Payment + WhatsApp + Email integration",
       "Custom dashboard & reports",
-      "4 weeks delivery",
+      "Estimated 4–6 week delivery",
     ],
     cta: "Get Started",
   },
@@ -228,11 +228,11 @@ const pricing = [
     badge: null as string | null,
     description: "Enterprise Portal — one-time project fee.",
     features: [
-      "Unlimited roles & modules",
+      "Roles & modules per approved scope",
       "Multi-branch or multi-team support",
       "API integrations + automation workflows",
       "Dedicated project manager",
-      "6 weeks delivery",
+      "Estimated 6–10 week delivery",
     ],
     cta: "Get a Quote",
   },
@@ -252,7 +252,7 @@ const faqs = [
   {
     question: "How long does CRM development take?",
     answer:
-      "Starter portals are delivered in 2 weeks. Business CRMs take 4 weeks. Enterprise builds are typically 6 weeks depending on scope and integrations.",
+      "Timelines are confirmed per project after requirements are mapped. Smaller portal builds are typically delivered within a few weeks; larger CRM and enterprise systems take longer depending on scope and integrations.",
   },
   {
     question: "Do you build on existing platforms or from scratch?",
@@ -293,12 +293,12 @@ export default function CRMPage() {
           </FadeIn>
           <FadeIn delay={0.2}>
             <h1 className="text-[clamp(2rem,4.5vw,3.4rem)] font-bold text-white font-display leading-[1.12]">
-              CRM & Custom Portals Development in Gurgaon
+              Custom Applications Built for Real Business Requirements
             </h1>
           </FadeIn>
           <FadeIn delay={0.3}>
             <p className="mt-5 text-base font-normal text-white/75 max-w-[600px] mx-auto leading-relaxed">
-              Software that works exactly how your business does — automate workflows, track leads, give your team real-time visibility
+              Custom web applications, CRM solutions and business portals designed around your workflows — backed by team experience delivering 8+ large-scale applications.
             </p>
           </FadeIn>
           <FadeIn delay={0.4}>
@@ -313,10 +313,10 @@ export default function CRMPage() {
                 <ArrowRight className="h-4 w-4" />
               </a>
               <Link
-                href="/case-studies"
+                href="/contact"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-white/10"
               >
-                See How It Works
+                Discuss Your Project
               </Link>
             </div>
           </FadeIn>
@@ -340,7 +340,7 @@ export default function CRMPage() {
       {/* ── LOCAL SEO TRUST STRIP ── */}
       <div className="border-b border-border bg-surface-alt px-4 py-3">
         <p className="mx-auto max-w-4xl text-center text-sm text-muted">
-          📍 Based in <strong className="text-text">Gurgaon</strong> — serving clients across Delhi NCR, Mumbai, Bangalore, and internationally. In-person or fully remote.
+          📍 Based in <strong className="text-text">Gurgaon</strong> — serving clients across Delhi NCR and India. In-person or fully remote.
         </p>
       </div>
 
@@ -351,7 +351,7 @@ export default function CRMPage() {
           {/* Intro paragraph */}
           <FadeIn>
             <p className="text-lg text-muted leading-relaxed mb-16">
-              Optimax Studio builds <strong>tailored CRMs and business portals</strong> that automate workflows, track leads, and give you real-time visibility into operations. Every system is purpose-built around your exact process — no off-the-shelf templates, no compromises. Built for teams in Gurgaon and Delhi NCR who have outgrown spreadsheets.
+              Optimax Studio develops <strong>custom web applications, CRM solutions and business portals</strong> designed around operational requirements, workflows and business processes. Every system is built around your approved requirements — secure, scalable and designed to grow with your team. Built for businesses in Gurgaon, Delhi NCR and across India.
             </p>
           </FadeIn>
 
@@ -362,7 +362,7 @@ export default function CRMPage() {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
-                { icon: GitBranch, title: "Built Around Your Workflow", desc: "No template forced onto your process. We map every stage, field, and rule to match exactly how your team works." },
+                { icon: GitBranch, title: "Built Around Your Workflow", desc: "We map every stage, field, and rule to match how your team actually works — documented and approved before development." },
                 { icon: Plug, title: "Integrates With Your Stack", desc: "WhatsApp Business API, email, payment gateways, and more — your CRM connects to every tool you already use." },
                 { icon: ShieldCheck, title: "Secure & Scalable", desc: "Role-based access control, encrypted data, and an architecture that grows with your team and your business." },
                 { icon: Users, title: "Trained & Supported", desc: "We onboard your team with live training sessions and stay available post-launch — no abandoned handovers." },
@@ -475,7 +475,7 @@ export default function CRMPage() {
               Transparent Pricing — No Hidden Fees
             </h2>
             <p className="text-base text-muted leading-relaxed mb-8">
-              One-time project fees. No retainers, no lock-ins. Need something custom?{" "}
+              Custom application pricing is based on requirements and scope — the packages below are indicative starting points. Need something custom?{" "}
               <Link href="/contact" className="text-accent hover:underline font-medium">Get in touch</Link> for a tailored quote.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

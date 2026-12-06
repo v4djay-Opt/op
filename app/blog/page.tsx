@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { PageHero } from "@/components/ui/PageHero";
-import { getPosts } from "@/lib/wordpress/content";
+import { publishedPosts } from "@/lib/data/posts";
 import { BlogGrid } from "./BlogGrid";
 
 export const metadata: Metadata = {
@@ -10,8 +11,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/blog" },
 };
 
-export default async function BlogPage() {
-  const posts = await getPosts();
+export default function BlogPage() {
+  const posts = publishedPosts;
+
+  /* Blog content is deferred to the next phase — the listing stays
+   * hidden until genuine published articles exist. */
+  if (!posts.length) notFound();
 
   return (
     <>

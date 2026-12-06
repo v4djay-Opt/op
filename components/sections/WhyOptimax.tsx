@@ -7,27 +7,27 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 const reasons = [
   {
     icon: Zap,
-    title: "7+ Years of Experience",
+    title: "Working Since 2019",
     description:
-      "Deep expertise across web, mobile, and enterprise solutions.",
+      "Team experience across 250+ websites and 8+ large-scale applications.",
   },
   {
     icon: Clock,
-    title: "Fast Turnaround",
+    title: "Transparent Process",
     description:
-      "Agile delivery with weekly milestones and transparent updates.",
+      "Clear milestones, agreed timelines, and regular progress updates.",
   },
   {
     icon: Shield,
     title: "Dedicated Support",
     description:
-      "Post-launch maintenance and 24/7 priority support included.",
+      "Post-launch technical support according to your selected plan.",
   },
   {
     icon: BarChart3,
-    title: "ROI Focused",
+    title: "Business Focused",
     description:
-      "Every decision is backed by data to maximize your revenue.",
+      "Every decision is backed by data and aligned with your goals.",
   },
 ];
 

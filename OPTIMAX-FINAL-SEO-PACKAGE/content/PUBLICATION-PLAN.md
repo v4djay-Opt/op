@@ -1,0 +1,7 @@
+# First 20 guides and future publishing sequence
+
+The initial programme contains 6 real estate, 5 website, 3 SEO, 3 CRM and custom software, and 3 paid or social guides. Article IDs match BLOG-METADATA.csv and the research files. Exact Planner evidence is in ../research/BLOG-KEYWORD-EVIDENCE.csv. Use the zero or missing fields as recorded. The broad lead-generation and portal phrases describe larger markets than the article angles, so treat their search volume as context.
+
+**First release:** verify the entire pilot set in the local production-mode build. Publish all 20 together after review so the related-guide links resolve, or revise those links if the release uses batches. Use the actual publication date on activation. Feature real estate website costs, essential features, project launch pages, website costs, custom CRM, and SEO costs in early navigation or editorial promotion. Use the next review to adjust editorial placement by discovery and qualified leads.
+
+**Future programme:** roadmap wave 1 covers topics whose prerequisites are closest to the initial guides. For wave 2, use actual search queries and buyer questions to improve briefs. Later waves include more specialised topics. Before commissioning each guide, confirm evidence, owner approval needs, overlap, and a distinct audience task. The roadmap topics represent editorial opportunities, and individual search estimates have not been claimed.

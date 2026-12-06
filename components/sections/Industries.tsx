@@ -25,7 +25,7 @@ const industries: Industry[] = [
     icon: Home,
     label: "Real Estate",
     href: "/industries/real-estate",
-    description: "Luxury property websites, lead generation & CRM integrations.",
+    description: "Property websites, project landing pages & real estate CRM solutions.",
   },
   {
     icon: GraduationCap,
@@ -54,7 +54,7 @@ const industries: Industry[] = [
   {
     icon: ShoppingBag,
     label: "Retail & E-commerce",
-    href: "/industries/ecommerce",
+    href: "/industries/retail-ecommerce",
     description: "Conversion-focused online stores with marketing integrations.",
   },
 ];

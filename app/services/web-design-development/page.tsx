@@ -81,10 +81,10 @@ const faqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "What makes Optimax Studio the best website development company in India?",
+      name: "What makes Optimax Studio a reliable website development company?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Optimax Studio combines modern design, clean code, and SEO best practices to deliver websites that look great and rank on Google. We've built 40+ websites for businesses across India and internationally.",
+        text: "Optimax Studio combines modern design, clean code, and SEO best practices to deliver professional, performance-focused websites. Our team has delivered 250+ websites and technology projects since 2019.",
       },
     },
     {
@@ -116,7 +116,7 @@ const faqSchema = {
       name: "Do you provide website development services near me in Gurgaon?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. We are based in Gurgaon, Haryana, and serve clients locally across Delhi NCR as well as remotely across India and internationally.",
+        text: "Yes. We are based in Gurgaon, Haryana, and serve clients across Delhi NCR and India — in person or fully remote.",
       },
     },
   ],
@@ -147,7 +147,7 @@ const services = [
     icon: Code2,
     title: "Custom Website Development",
     description:
-      "Built from scratch around your brand and goals. No templates, no shortcuts — purpose-written code for maximum performance and conversion.",
+      "Built around your approved requirements — custom design where the project calls for it, and premium reusable layouts where they deliver better value.",
   },
   {
     icon: Smartphone,
@@ -159,7 +159,7 @@ const services = [
     icon: Zap,
     title: "Performance & Core Web Vitals",
     description:
-      "Performance-optimized builds that score 90+ on Google PageSpeed — fast load times, clean semantic code, and SEO architecture from day one.",
+      "Performance-optimized builds focused on Core Web Vitals — fast load times, clean semantic code, and SEO architecture from day one.",
   },
   {
     icon: Globe,
@@ -177,7 +177,7 @@ const services = [
     icon: Users,
     title: "Website Redesign & Migration",
     description:
-      "Audit, redesign, and migrate your existing site with zero downtime — delivering a faster, scalable, higher-converting result.",
+      "Audit, redesign, and migrate your existing site — with migration planned to minimize service disruption.",
   },
 ];
 
@@ -209,9 +209,9 @@ const process = [
 ];
 
 const stats = [
-  { value: "3x", label: "Average Conversion Lift" },
-  { value: "2–4 Weeks", label: "Average Delivery Time" },
-  { value: "40+", label: "Websites Delivered" },
+  { value: "250+", label: "Websites Delivered" },
+  { value: "Since 2019", label: "Building Digital Solutions" },
+  { value: "Scope-Based", label: "Delivery Timelines" },
 ];
 
 const pricing = [
@@ -264,7 +264,13 @@ const pricing = [
   },
 ];
 
-const testimonials = [
+/*
+ * Unverified testimonials and project results from the original build —
+ * retained but NOT rendered until the owner confirms them or supplies
+ * genuine client reviews and approved case studies.
+ */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- retained as type source, not rendered
+const unverifiedTestimonials = [
   {
     quote:
       "Optimax built our property website in 3 weeks flat. Within 90 days we were ranking for 15+ keywords we never ranked before — and inbound enquiries tripled.",
@@ -285,7 +291,10 @@ const testimonials = [
   },
 ];
 
-const caseStudies = [
+const approvedTestimonials: typeof unverifiedTestimonials = [];
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- retained as type source, not rendered
+const unverifiedCaseStudies = [
   {
     client: "PrimeRealty",
     industry: "Real Estate",
@@ -312,6 +321,8 @@ const caseStudies = [
   },
 ];
 
+const approvedCaseStudies: typeof unverifiedCaseStudies = [];
+
 const faqs = [
   {
     question: "How long does website development take?",
@@ -336,7 +347,7 @@ const faqs = [
   {
     question: "Are your websites mobile-friendly and SEO-ready?",
     answer:
-      "Yes — always. Every site we build is mobile-first, fully responsive, and scored 90+ on Google PageSpeed. On-page SEO (meta tags, schema, sitemap, robots.txt) is included in every package at no extra cost.",
+      "Yes — always. Every site we build is mobile-first, fully responsive, and optimized for Core Web Vitals. On-page SEO (meta tags, schema, sitemap, robots.txt) is included in every package at no extra cost.",
   },
   {
     question: "What are your payment terms?",
@@ -361,7 +372,7 @@ const faqs = [
   {
     question: "Do you serve clients outside Gurgaon?",
     answer:
-      "Absolutely. While we are based in Gurgaon (Sector 93, Haryana), we work with clients across Delhi NCR, Mumbai, Bangalore, Pune, and internationally — fully remote. Same quality, same process, wherever you are.",
+      "Absolutely. While we are based in Gurgaon (104, GLS Crown Avenue, Wazirpur Road), we work with clients across Delhi NCR and India — in person or fully remote. Same quality, same process, wherever you are.",
   },
 ];
 
@@ -392,12 +403,12 @@ export default function WebDesignPage() {
           </FadeIn>
           <FadeIn delay={0.2}>
             <h1 className="text-[clamp(2rem,4.5vw,3.4rem)] font-bold text-white font-display leading-[1.12]">
-              SEO-Ready Websites That Convert
+              Professional Website Development Built Around Your Business
             </h1>
           </FadeIn>
           <FadeIn delay={0.3}>
             <p className="mt-5 text-base font-normal text-white/75 max-w-[600px] mx-auto leading-relaxed">
-              We build high-performance, mobile-first websites for startups, service businesses, and ecommerce brands across India. Every site is engineered to rank on Google and turn visitors into revenue — delivered in 2–4 weeks.
+              From business websites to advanced digital platforms, we design and develop responsive, performance-focused websites tailored to your requirements — backed by team experience across 250+ website deliveries since 2019.
             </p>
           </FadeIn>
           <FadeIn delay={0.4}>
@@ -412,10 +423,10 @@ export default function WebDesignPage() {
                 <ArrowRight className="h-4 w-4" />
               </a>
               <Link
-                href="/case-studies"
+                href="/real-estate-website-development"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-white/10"
               >
-                View Our Work
+                Real Estate Packages
               </Link>
             </div>
           </FadeIn>
@@ -439,7 +450,7 @@ export default function WebDesignPage() {
       {/* ── LOCAL SEO TRUST STRIP ── */}
       <div className="border-b border-border bg-surface-alt px-4 py-3">
         <p className="mx-auto max-w-4xl text-center text-sm text-muted">
-          📍 Based in <strong className="text-text">Gurgaon</strong> — serving clients across Delhi NCR, Mumbai, Bangalore, and internationally. In-person or fully remote.
+          📍 Based in <strong className="text-text">Gurgaon</strong> — serving clients across Delhi NCR and India. In-person or fully remote.
         </p>
       </div>
 
@@ -450,7 +461,7 @@ export default function WebDesignPage() {
           {/* Sharp positioning statement */}
           <FadeIn>
             <p className="text-lg text-muted leading-relaxed mb-16">
-              Optimax Studio is a <strong>website development company in Gurgaon</strong> that builds SEO-ready, conversion-optimized websites — from scratch, on time, and within budget. We don't use templates. Every line of code is purpose-written to perform. Whether you need a landing page, a business website, or a full ecommerce store, we deliver it with a clean handover, transparent pricing, and a 30-day support window included.
+              Optimax Studio is a <strong>website development company in Gurgaon</strong> that builds professional, performance-focused websites. We offer two clear approaches: standardized website packages using premium reusable layouts for a faster, lower-cost launch — and fully custom website development based on your approved requirements. Whether you need a landing page, a business website, or a full ecommerce store, we deliver it with a clean handover, transparent pricing, and a 30-day support window included.
             </p>
           </FadeIn>
 
@@ -461,10 +472,10 @@ export default function WebDesignPage() {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
-                { title: "Results-Driven Design", desc: "Every layout, color, and CTA is informed by conversion data — not guesswork." },
-                { title: "90+ PageSpeed Score", desc: "Clean, scalable code that passes Core Web Vitals and loads fast on every device." },
+                { title: "Business-Focused Design", desc: "Every layout and CTA is designed around your goals and your audience." },
+                { title: "Performance-Focused Builds", desc: "Clean, scalable code optimized for Core Web Vitals and fast load times." },
                 { title: "SEO Architecture From Day One", desc: "Proper meta structure, schema markup, and sitemap setup — before your first visitor." },
-                { title: "Fixed Timeline. No Surprises.", desc: "A dedicated project manager, clear milestones, and zero hidden invoices." },
+                { title: "Clear Timelines. No Surprises.", desc: "A dedicated project manager, clear milestones, and transparent pricing." },
               ].map((item, i) => (
                 <div key={i} className="flex items-start gap-3 rounded-xl border border-accent/20 bg-accent p-5">
                   <CheckCircle2 className="h-5 w-5 shrink-0 text-white/80 mt-0.5" />
@@ -483,7 +494,7 @@ export default function WebDesignPage() {
               Our Website Design & Development Services
             </h2>
             <p className="text-base text-muted leading-relaxed mb-6">
-              Every solution is built around your business goals — not a cookie-cutter template. Responsive, performance-optimized, and ready to rank.
+              Every solution is built around your business requirements. Responsive, performance-optimized, and SEO-ready from day one.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {services.map((item, i) => {
@@ -629,13 +640,14 @@ export default function WebDesignPage() {
             </div>
           </FadeIn>
 
-          {/* Testimonials */}
+          {/* Testimonials — hidden until approved reviews are available */}
+          {approvedTestimonials.length > 0 && (
           <FadeIn className="mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-text font-display mb-8">
               What Our Clients Say
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {testimonials.map((t, i) => (
+              {approvedTestimonials.map((t, i) => (
                 <div key={i} className="flex flex-col rounded-2xl border border-border bg-white shadow-card p-6">
                   <div className="flex gap-0.5 mb-4">
                     {[...Array(5)].map((_, s) => (
@@ -653,14 +665,16 @@ export default function WebDesignPage() {
               ))}
             </div>
           </FadeIn>
+          )}
 
-          {/* Case Studies */}
+          {/* Case Studies — hidden until approved case studies are available */}
+          {approvedCaseStudies.length > 0 && (
           <FadeIn className="mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-text font-display mb-6">
               Real Results. Real Clients.
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-              {caseStudies.map((cs) => (
+              {approvedCaseStudies.map((cs) => (
                 <div key={cs.slug} className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-card transition-all hover:shadow-lg hover:-translate-y-1.5">
                   <div className="relative aspect-[16/10] bg-surface-alt overflow-hidden">
                     <div className="absolute inset-0 flex items-center justify-center text-muted text-sm font-medium">
@@ -690,6 +704,7 @@ export default function WebDesignPage() {
               </Link>
             </div>
           </FadeIn>
+          )}
 
           {/* FAQs */}
           <div className="mb-10">

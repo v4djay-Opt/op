@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getService, getServices } from "@/lib/wordpress/content";
+import { getAllServiceSlugs, getServiceBySlug } from "@/lib/data/services";
 import { cmsMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FAQSection } from "@/components/ui/FAQSection";
@@ -8,8 +8,8 @@ import { BottomCTA } from "@/components/ui/BottomCTA";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { CheckCircle2 } from "lucide-react";
 
-export async function generateStaticParams() {
-  return (await getServices()).map((s) => ({ slug: s.slug }));
+export function generateStaticParams() {
+  return getAllServiceSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -18,7 +18,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const service = await getService(slug);
+  const service = getServiceBySlug(slug);
   if (!service) return { title: "Not Found" };
   return cmsMetadata({
     path: `/services/${service.slug}`,
@@ -34,7 +34,7 @@ export default async function ServicePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const service = await getService(slug);
+  const service = getServiceBySlug(slug);
   if (!service) notFound();
 
   return (

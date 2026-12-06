@@ -1,3 +1,5 @@
+import type { Seo } from "@/lib/seo";
+
 export interface Service {
   slug: string;
   name: string;
@@ -9,16 +11,18 @@ export interface Service {
   stats: { value: string; label: string };
   relatedCaseStudy?: string;
   faqs: { question: string; answer: string }[];
+  modifiedAt?: string;
+  seo?: Seo;
 }
 
 export const services: Service[] = [
   {
     slug: "web-design-development",
     name: "Web Design & Development",
-    tagline: "Websites That Convert Visitors Into Customers",
+    tagline: "Professional Websites Built Around Your Business",
     icon: "Globe",
     description:
-      "Custom, high-performance websites built with modern frameworks. From landing pages to full-scale web applications, we design experiences that drive revenue.",
+      "Custom, high-performance websites built with modern frameworks. From landing pages to full-scale web applications, we design experiences aligned with your business goals.",
     whatWeDo: [
       "Custom UI/UX design tailored to your brand and audience",
       "Responsive development for all devices and screen sizes",
@@ -51,8 +55,7 @@ export const services: Service[] = [
           "Deploy, monitor, and continuously improve performance.",
       },
     ],
-    stats: { value: "3x", label: "Average Conversion Lift" },
-    relatedCaseStudy: "EduPro Academy",
+    stats: { value: "250+", label: "Websites Delivered" },
     faqs: [
       {
         question: "How long does a typical website project take?",
@@ -74,10 +77,10 @@ export const services: Service[] = [
   {
     slug: "digital-marketing",
     name: "Digital Marketing",
-    tagline: "Data-Driven Campaigns That Maximize ROI",
+    tagline: "Campaigns Focused on Your Business Objectives",
     icon: "TrendingUp",
     description:
-      "Strategic digital marketing across search, social, and display networks. We target the right audience at the right time with the right message.",
+      "Strategic digital marketing across search, social, and display networks — planned carefully, tracked transparently and reported clearly.",
     whatWeDo: [
       "PPC campaign management (Google Ads, Meta Ads)",
       "Conversion rate optimization and A/B testing",
@@ -110,17 +113,17 @@ export const services: Service[] = [
           "Optimize based on real data and scale what works.",
       },
     ],
-    stats: { value: "150%", label: "Average ROAS Improvement" },
+    stats: { value: "Data-Informed", label: "Campaign Management" },
     faqs: [
       {
         question: "What is your minimum ad spend?",
         answer:
-          "We recommend starting with at least Rs. 50,000/month to gather meaningful data.",
+          "We recommend starting with at least Rs. 50,000/month to gather meaningful data. Advertising spend is billed separately from management fees.",
       },
       {
         question: "How soon will I see results?",
         answer:
-          "PPC campaigns show results within days. Search engine optimization and organic strategies typically take 2-3 months to show significant impact.",
+          "Paid campaigns start generating data quickly, though meaningful optimization typically takes a few weeks. Organic strategies take longer and depend on budget, competition and audience.",
       },
       {
         question: "Do you handle creative design for ads?",
@@ -135,7 +138,7 @@ export const services: Service[] = [
     tagline: "Build a Brand People Love and Remember",
     icon: "Share2",
     description:
-      "End-to-end social media management from content creation to community engagement. We grow your following and turn fans into customers.",
+      "End-to-end social media management from content creation to community engagement — keeping your brand consistent, professional and active.",
     whatWeDo: [
       "Content calendar planning and creation",
       "Reels, graphics, and copywriting",
@@ -168,7 +171,7 @@ export const services: Service[] = [
           "Respond to comments, DMs, and build community loyalty.",
       },
     ],
-    stats: { value: "200%", label: "Average Engagement Growth" },
+    stats: { value: "Strategic", label: "Social Media Management" },
     faqs: [
       {
         question: "Which platforms do you manage?",
@@ -226,8 +229,7 @@ export const services: Service[] = [
           "Onboard your team and go live with support.",
       },
     ],
-    stats: { value: "40%", label: "Admin Time Saved" },
-    relatedCaseStudy: "Prime Realty",
+    stats: { value: "8+", label: "Large-Scale Apps Delivered" },
     faqs: [
       {
         question: "Can the CRM integrate with WhatsApp?",
@@ -249,10 +251,10 @@ export const services: Service[] = [
   {
     slug: "search-engine-optimization",
     name: "Search Engine Optimization",
-    tagline: "Rank Higher, Get Found, Drive Organic Revenue",
+    tagline: "Practical SEO for Discoverability & Organic Growth",
     icon: "Search",
     description:
-      "Technical search engine optimization, content strategy, and link building that puts your business on page one. Sustainable organic growth without ad spend.",
+      "Technical search optimization, content strategy and authority building that improves discoverability, site health and organic search foundations.",
     whatWeDo: [
       "Technical SEO audits and site health fixes",
       "Keyword research and content strategy",
@@ -285,12 +287,12 @@ export const services: Service[] = [
           "Build quality backlinks and monitor rankings.",
       },
     ],
-    stats: { value: "3.5x", label: "Average Organic Traffic Growth" },
+    stats: { value: "Practical", label: "Search Optimization" },
     faqs: [
       {
         question: "How long until I see search engine optimization results?",
         answer:
-          "Most clients see measurable improvements in 2-3 months, with significant gains by month 6.",
+          "Timelines vary by competition and starting baseline — most projects see measurable improvement within a few months of consistent work.",
       },
       {
         question: "Do you guarantee page one rankings?",

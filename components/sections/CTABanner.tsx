@@ -19,7 +19,7 @@ export function CTABanner() {
                 Ready to Grow Your Business?
               </h2>
               <p className="mt-3 text-base text-white/60 max-w-lg mx-auto lg:mx-0">
-                Book a free strategy call. We&rsquo;ll audit your digital presence and show you exactly where the revenue leaks are.
+                Book a free strategy call. Tell us about your requirements and we&rsquo;ll help you identify the right digital solution.
               </p>
             </div>
 

@@ -4,7 +4,7 @@ import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import type { CaseStudy } from '@/lib/wordpress/content';
+import type { CaseStudy } from '@/lib/data/case-studies';
 
 function IndustryBadge({ label, absolute = true }: { label: string; absolute?: boolean }) {
   if (absolute) {
@@ -184,7 +184,7 @@ export function CaseStudyGrid({ cases }: { cases: CaseStudy[] }) {
           {rest.length > 0 && (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {rest.map((cs) => (
-                <SmallCard key={cs.id} cs={cs} />
+                <SmallCard key={cs.slug} cs={cs} />
               ))}
             </div>
           )}

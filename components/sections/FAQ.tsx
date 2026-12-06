@@ -4,39 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { Plus, X } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-
-const defaultFaqs = [
-  {
-    question: "What industries do you specialize in?",
-    answer:
-      "We specialize in Real Estate, Education, Healthcare, Fitness, E-commerce, and Service-based businesses. Our deep domain expertise allows us to build solutions that fit your industry's unique workflows.",
-  },
-  {
-    question: "How long does a typical project take?",
-    answer:
-      "Most websites are delivered in 4–6 weeks. Custom CRMs and portals typically take 8–12 weeks depending on complexity. We maintain transparent timelines and weekly progress updates.",
-  },
-  {
-    question: "Do you offer ongoing support after launch?",
-    answer:
-      "Yes. All our plans include post-launch support. Starter plans get 1 month, Growth plans get 3 months, and Enterprise clients receive SLA-backed support with dedicated account management.",
-  },
-  {
-    question: "Can you integrate with our existing tools?",
-    answer:
-      "Absolutely. We integrate with Razorpay, WhatsApp Business API, Google Workspace, CRMs like Salesforce and HubSpot, and any API-based service your business uses.",
-  },
-  {
-    question: "What makes Optimax different from other agencies?",
-    answer:
-      "We don't just build websites — we build revenue machines. Every project starts with a business audit. We track KPIs, optimize for conversions, and provide transparent reporting. Your growth is our success metric.",
-  },
-  {
-    question: "Is there a money-back guarantee?",
-    answer:
-      "We offer a 100% satisfaction guarantee on the first milestone. If you're not happy with the initial design concept, we'll revise it or refund your deposit — no questions asked.",
-  },
-];
+import type { Faq } from "@/lib/data/faqs";
 
 function FAQItem({
   faq,
@@ -106,8 +74,7 @@ function FAQItem({
   );
 }
 
-export function FAQ({ items }: { items?: { question: string; answer: string }[] }) {
-  const faqs = items?.length ? items : defaultFaqs;
+export function FAQ({ items }: { items: Faq[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const handleToggle = (index: number) => {
@@ -123,7 +90,7 @@ export function FAQ({ items }: { items?: { question: string; answer: string }[] 
         />
 
         <div className="space-y-3">
-          {faqs.map((faq, i) => (
+          {items.map((faq, i) => (
             <FadeIn key={i} delay={i * 0.05}>
               <FAQItem
                 faq={faq}

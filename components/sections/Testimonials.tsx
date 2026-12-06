@@ -5,7 +5,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-const testimonials = [
+/*
+ * The entries below are retained from the original site build but are
+ * unverified. They are intentionally NOT rendered until the owner
+ * confirms them or supplies genuine client reviews.
+ */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- retained as type source, not rendered
+const unverifiedTestimonials = [
   {
     name: "Rahul Sharma",
     role: "Director",
@@ -47,6 +53,9 @@ const testimonials = [
     rating: 5,
   },
 ];
+
+/* Only owner-approved testimonials are rendered. Empty = section hidden. */
+const testimonials: typeof unverifiedTestimonials = [];
 
 function Avatar({ name }: { name: string }) {
   const initials = name
@@ -107,13 +116,15 @@ function TestimonialCard({
 }
 
 export function Testimonials() {
-  const [centerIndex, setCenterIndex] = useState(1);
+  const [centerIndex, setCenterIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [isPaused, setIsPaused] = useState(false);
 
   const total = testimonials.length;
   const centerIndexRef = useRef(centerIndex);
-  centerIndexRef.current = centerIndex;
+  useEffect(() => {
+    centerIndexRef.current = centerIndex;
+  }, [centerIndex]);
 
   const goNext = useCallback(() => {
     setDirection(1);
@@ -145,6 +156,8 @@ export function Testimonials() {
 
   const leftIndex = (centerIndex - 1 + total) % total;
   const rightIndex = (centerIndex + 1) % total;
+
+  if (total === 0) return null;
 
   return (
     <section

@@ -1,0 +1,123 @@
+/**
+ * Real estate campaign — static portfolio configuration.
+ *
+ * ┌─ HOW TO ADD A PROJECT ────────────────────────────────────────────────┐
+ * │ 1. Copy an existing entry below and give it a new unique "id"/"slug". │
+ * │ 2. Add screenshots under:                                            │
+ * │    public/images/real-estate/portfolio/<slug>/desktop.webp           │
+ * │    public/images/real-estate/portfolio/<slug>/mobile.webp (optional) │
+ * │ 3. Set "websiteUrl" to the live site, "visible" to true.             │
+ * │ 4. Rebuild & deploy — no component changes needed.                   │
+ * └──────────────────────────────────────────────────────────────────────┘
+ *
+ * Rules:
+ * - Never publish fake projects or placeholder URLs. If a project is not
+ *   ready, keep the entry but set "visible": false.
+ * - "projectType" distinguishes real client work from demos:
+ *     client-project      → delivered for a real client (needs websiteUrl)
+ *     demo-project        → Optimax design concept, badge shows "Concept Design"
+ *     team-previous-work  → work done by the team elsewhere, badged accordingly
+ * - Featured projects always render first, then by "sortOrder".
+ */
+
+export type PortfolioCategoryId =
+  | "broker"
+  | "channel-partner"
+  | "builder-developer"
+  | "project-landing"
+  | "luxury"
+  | "property-listing";
+
+export const PORTFOLIO_CATEGORIES: { id: PortfolioCategoryId | "all"; label: string }[] = [
+  { id: "all", label: "All Websites" },
+  { id: "broker", label: "Broker Websites" },
+  { id: "channel-partner", label: "Channel Partner Websites" },
+  { id: "builder-developer", label: "Builder & Developer Websites" },
+  { id: "project-landing", label: "Project Landing Pages" },
+  { id: "luxury", label: "Luxury Real Estate Websites" },
+  { id: "property-listing", label: "Property Listing Websites" },
+];
+
+export type PortfolioProjectType = "client-project" | "demo-project" | "team-previous-work";
+
+export interface PortfolioProject {
+  id: string;
+  title: string;
+  slug: string;
+  category: PortfolioCategoryId;
+  description: string;
+  /** Live website URL. Leave empty for concept designs — the live button is hidden. */
+  websiteUrl: string;
+  desktopImage: string;
+  mobileImage?: string;
+  imageAlt: string;
+  projectType: PortfolioProjectType;
+  attribution: string;
+  featured: boolean;
+  visible: boolean;
+  sortOrder: number;
+}
+
+export const PORTFOLIO_TYPE_BADGE: Record<PortfolioProjectType, string | null> = {
+  "client-project": null,
+  "demo-project": "Concept Design",
+  "team-previous-work": "Team's Previous Work",
+};
+
+export const realEstatePortfolio: PortfolioProject[] = [
+  {
+    id: "concept-listing-portal",
+    title: "Property Listing Portal",
+    slug: "property-listing-portal",
+    category: "property-listing",
+    description:
+      "Concept design for a property listing website with map search, filters and enquiry capture.",
+    websiteUrl: "",
+    desktopImage: "/industries/real-estate-2.jpg",
+    imageAlt: "Property listing website concept with map search and listing cards",
+    projectType: "demo-project",
+    attribution: "",
+    featured: true,
+    visible: true,
+    sortOrder: 1,
+  },
+  {
+    id: "concept-lead-crm",
+    title: "Broker Website with Lead Dashboard",
+    slug: "broker-lead-dashboard",
+    category: "broker",
+    description:
+      "Concept design for a broker website that routes property enquiries into a lead dashboard.",
+    websiteUrl: "",
+    desktopImage: "/industries/real-estate-1.jpg",
+    imageAlt: "Broker website concept showing lead routing dashboard",
+    projectType: "demo-project",
+    attribution: "",
+    featured: false,
+    visible: true,
+    sortOrder: 2,
+  },
+  {
+    id: "concept-builder-site",
+    title: "Developer Project Showcase",
+    slug: "developer-project-showcase",
+    category: "builder-developer",
+    description:
+      "Concept design for a developer website showcasing projects, amenities and site visit enquiries.",
+    websiteUrl: "",
+    desktopImage: "/industries/real-estate-3.jpg",
+    imageAlt: "Developer website concept with project showcase layout",
+    projectType: "demo-project",
+    attribution: "",
+    featured: false,
+    visible: true,
+    sortOrder: 3,
+  },
+];
+
+/** Projects shown on the page — featured first, then by sortOrder. */
+export function getVisiblePortfolio(): PortfolioProject[] {
+  return realEstatePortfolio
+    .filter((p) => p.visible)
+    .sort((a, b) => Number(b.featured) - Number(a.featured) || a.sortOrder - b.sortOrder);
+}

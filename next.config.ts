@@ -1,25 +1,17 @@
 import path from "node:path";
 import type { NextConfig } from "next";
 
-const wordpressHost = new URL(process.env.WORDPRESS_URL || "https://blog.optimaxstudio.com").hostname;
-
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1", "localhost"],
   transpilePackages: ["simple-icons"],
+
+  // Dev runs on Turbopack; builds still use webpack (see webpack() below) for Hostinger.
+  turbopack: {},
 
   // Resolve "@/..." without relying on tsconfig paths (Hostinger builds failed to resolve the alias).
   webpack(config) {
     config.resolve.alias = { ...config.resolve.alias, "@": path.resolve(__dirname) };
     return config;
-  },
-
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: wordpressHost,
-      },
-    ],
   },
 
   async redirects() {
@@ -72,12 +64,12 @@ const nextConfig: NextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://cal.com https://checkout.razorpay.com",
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://cal.com https://checkout.razorpay.com https://connect.facebook.net",
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: https:",
               "font-src 'self' data:",
-              "frame-src https://cal.com https://www.google.com https://checkout.razorpay.com",
-              "connect-src 'self' https://api.razorpay.com",
+              "frame-src https://cal.com https://www.google.com https://checkout.razorpay.com https://www.googletagmanager.com",
+              "connect-src 'self' https://api.razorpay.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://connect.facebook.net https://www.facebook.com",
               "frame-ancestors 'self'",
             ].join("; "),
           },

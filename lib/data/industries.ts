@@ -1,3 +1,5 @@
+import type { Seo } from "@/lib/seo";
+
 export interface Industry {
   slug: string;
   name: string;
@@ -11,14 +13,16 @@ export interface Industry {
   relevantProducts: string[];
   faqs: { question: string; answer: string }[];
   caseStudy?: { client: string; result: string; metric: string; description: string; slug: string };
+  modifiedAt?: string;
+  seo?: Seo;
 }
 
 export const industries: Industry[] = [
   {
     slug: "real-estate",
     name: "Real Estate",
-    tagline: "Close More Deals with Smarter Digital Tools",
-    description: "CRM, lead tracking, and automated follow-ups built for agents.",
+    tagline: "Technology & Digital Solutions for Real Estate Businesses",
+    description: "Professional websites, property landing pages, custom business applications and technology solutions for real estate brokers, channel partners, builders and developers.",
     icon: "Building2",
     images: [
       "/industries/real-estate-1.jpg",
@@ -73,13 +77,6 @@ export const industries: Industry[] = [
           "Every portal we build is fully responsive and works flawlessly on mobile devices.",
       },
     ],
-    caseStudy: {
-      client: "Prime Realty",
-      result: "2.5x",
-      metric: "Faster Closings",
-      description: "Deployed a custom real estate CRM that streamlined the entire sales pipeline.",
-      slug: "prime-realty",
-    },
   },
   {
     slug: "schools-education",
@@ -140,13 +137,6 @@ export const industries: Industry[] = [
           "Yes, we integrate with SMS gateways for fee reminders, announcements, and emergency alerts.",
       },
     ],
-    caseStudy: {
-      client: "EduPro Academy",
-      result: "3x",
-      metric: "Lead Generation",
-      description: "Redesigned their digital presence and implemented a custom CRM that tripled qualified leads in 6 months.",
-      slug: "edupro-academy",
-    },
   },
   {
     slug: "healthcare",
@@ -184,7 +174,7 @@ export const industries: Industry[] = [
       {
         question: "Is patient data HIPAA compliant?",
         answer:
-          "We implement encryption, access controls, and audit logs to ensure data security and compliance.",
+          "We implement encryption, access controls, and audit logs. Specific compliance requirements such as HIPAA are discussed and addressed per project scope.",
       },
       {
         question: "Can doctors access records remotely?",
@@ -267,13 +257,6 @@ export const industries: Industry[] = [
           "We can integrate QR-based check-in kiosks or mobile check-in for seamless entry tracking.",
       },
     ],
-    caseStudy: {
-      client: "FitLife Gym",
-      result: "150%",
-      metric: "Membership Growth",
-      description: "Built an integrated management system with automated renewals and lead tracking.",
-      slug: "fitlife-gym",
-    },
   },
   {
     slug: "interior-design",
@@ -357,7 +340,7 @@ export const industries: Industry[] = [
     solutions: [
       { title: "Conversion-optimized e-commerce storefront", description: "Built with Next.js for speed, SEO, and mobile-first shopping experiences that convert." },
       { title: "Automated inventory sync across channels", description: "Online store, POS, and warehouse inventory stay in sync automatically — no overselling." },
-      { title: "Abandoned cart recovery via email and WhatsApp", description: "Recover up to 15% of lost sales with automated personalized follow-up messages." },
+      { title: "Abandoned cart recovery via email and WhatsApp", description: "Recover lost sales with automated, personalized follow-up messages." },
       { title: "Loyalty program and referral system", description: "Turn one-time buyers into repeat customers with points, rewards, and referral bonuses." },
     ],
     relevantServices: [
@@ -441,7 +424,7 @@ export const industries: Industry[] = [
       {
         question: "How long does implementation take?",
         answer:
-          "Most corporate projects are delivered within 6–12 weeks depending on complexity. We provide a detailed timeline after the discovery call.",
+          "Timelines depend on scope and complexity — we provide a detailed project estimate after the discovery call.",
       },
       {
         question: "Do you provide training for our team?",

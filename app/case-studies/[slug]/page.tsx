@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getCaseStudies, getCaseStudy } from "@/lib/wordpress/content";
+import { getCaseStudyBySlug, publishedCaseStudies } from "@/lib/data/case-studies";
 import { cmsMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -18,8 +18,8 @@ function formatDate(dateString: string): string {
   });
 }
 
-export async function generateStaticParams() {
-  return (await getCaseStudies()).map((c) => ({ slug: c.slug }));
+export function generateStaticParams() {
+  return publishedCaseStudies.map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({
@@ -28,7 +28,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const cs = await getCaseStudy(slug);
+  const cs = getCaseStudyBySlug(slug);
   if (!cs) return { title: "Not Found" };
 
   const headline = [cs.result, cs.metric].filter(Boolean).join(" ");
@@ -48,7 +48,7 @@ export default async function CaseStudyDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const all = await getCaseStudies();
+  const all = publishedCaseStudies;
   const cs = all.find((c) => c.slug === slug);
   if (!cs) notFound();
 
@@ -313,7 +313,7 @@ export default async function CaseStudyDetailPage({
                 <div className="space-y-4">
                   {related.map((r) => (
                     <Link
-                      key={r.id}
+                      key={r.slug}
                       href={`/case-studies/${r.slug}`}
                       className="group flex items-start gap-4 rounded-xl border border-border bg-white p-4 transition-all hover:border-accent/20 hover:shadow-lg"
                     >

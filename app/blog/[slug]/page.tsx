@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getPost, getPosts } from "@/lib/wordpress/content";
-import { withHeadingIds } from "@/lib/wordpress/html";
+import { getPostBySlug, publishedPosts } from "@/lib/data/posts";
+import { withHeadingIds } from "@/lib/html";
 import { cmsMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -20,8 +20,8 @@ function formatDate(dateString: string): string {
   });
 }
 
-export async function generateStaticParams() {
-  return (await getPosts()).map((p) => ({ slug: p.slug }));
+export function generateStaticParams() {
+  return publishedPosts.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
@@ -30,7 +30,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getPost(slug);
+  const post = getPostBySlug(slug);
   if (!post) return { title: "Not Found" };
 
   return cmsMetadata({
@@ -53,7 +53,7 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const posts = await getPosts();
+  const posts = publishedPosts;
   const post = posts.find((p) => p.slug === slug);
   if (!post) notFound();
 
@@ -69,7 +69,7 @@ export default async function BlogPostPage({
       {
         "@type": "BlogPosting",
         headline: post.title,
-        description: post.seo.description || post.excerpt,
+        description: post.seo?.description || post.excerpt,
         author: {
           "@type": "Person",
           name: post.author || "Optimax Studio",
@@ -303,7 +303,7 @@ export default async function BlogPostPage({
                 <div className="space-y-4">
                   {related.map((r) => (
                     <Link
-                      key={r.id}
+                      key={r.slug}
                       href={`/blog/${r.slug}`}
                       className="group flex items-start gap-4 rounded-xl border border-border bg-white p-4 transition-all hover:border-accent/20 hover:shadow-lg"
                     >
@@ -370,7 +370,7 @@ export default async function BlogPostPage({
                     <div className="space-y-3">
                       {related.slice(0, 2).map((r) => (
                         <Link
-                          key={r.id}
+                          key={r.slug}
                           href={`/blog/${r.slug}`}
                           className="block text-sm text-muted hover:text-accent transition-colors leading-snug"
                         >

@@ -18,14 +18,16 @@ import {
   Briefcase,
 } from "lucide-react";
 import { NavDropdown } from "@/components/ui/NavDropdown";
+import { isCampaignPath } from "@/lib/site";
 import Image from "next/image";
 
 const serviceItems = [
+  { label: "Real Estate Websites", href: "/real-estate-website-development", description: "Website packages starting at ₹9,999" },
   { label: "Web Design & Development", href: "/services/web-design-development", description: "Custom, high-performance websites" },
-  { label: "Digital Marketing", href: "/services/digital-marketing", description: "Data-driven campaigns that maximize ROI" },
-  { label: "Social Media Management", href: "/services/social-media-management", description: "Build a brand people love" },
+  { label: "Digital Marketing", href: "/services/digital-marketing", description: "Performance-focused campaign management" },
+  { label: "Social Media Management", href: "/services/social-media-management", description: "Consistent, professional brand presence" },
   { label: "CRM & Custom Portals", href: "/services/crm-custom-portals", description: "Software tailored to your workflow" },
-  { label: "Search Engine Optimization", href: "/services/search-engine-optimization", description: "Rank higher, drive organic revenue" },
+  { label: "Search Engine Optimization", href: "/services/search-engine-optimization", description: "Improve discoverability & organic search" },
 ];
 
 const industryItems = [
@@ -38,11 +40,11 @@ const industryItems = [
   { label: "Corporate", href: "/industries/corporate", description: "Internal portals, workflows & executive dashboards", icon: Briefcase },
 ];
 
+/* Blog and Case Studies are temporarily hidden from navigation until
+ * genuine published content exists — the routes remain functional. */
 const plainLinks = [
   { label: "Home", href: "/" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Case Studies", href: "/case-studies" },
-  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -72,6 +74,9 @@ export function Header() {
       document.body.style.overflow = "";
     };
   }, [mobileOpen]);
+
+  /* Campaign landing pages render their own header */
+  if (isCampaignPath(pathname)) return null;
 
   return (
     <>
@@ -319,7 +324,7 @@ export function Header() {
                 </AnimatePresence>
               </div>
 
-              {/* Plain links: Case Studies, Blog, Contact */}
+              {/* Plain links: Pricing, Contact */}
               {plainLinks.slice(1).map((link) => (
                 <div key={link.href} style={{ borderTop: "1px solid rgba(255,255,255,0.1)" }}>
                   <Link

@@ -76,7 +76,9 @@ export function CaseStudies({ cases }: { cases: CaseStudyCard[] }) {
   const [direction, setDirection] = useState(1);
   const [isPaused, setIsPaused] = useState(false);
   const pageRef = useRef(page);
-  pageRef.current = page;
+  useEffect(() => {
+    pageRef.current = page;
+  }, [page]);
 
   const goNext = useCallback(() => {
     setDirection(1);

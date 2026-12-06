@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { PageHero } from "@/components/ui/PageHero";
 import { FadeIn } from "@/components/ui/FadeIn";
@@ -8,10 +9,13 @@ import { Mail, Phone, MapPin, Send, MessageCircle } from "lucide-react";
 
 const servicesList = [
   "Web Design & Development",
+  "Real Estate Website Development",
+  "Custom Web Applications & CRM",
+  "E-commerce Development",
   "Digital Marketing",
   "Social Media Management",
-  "CRM & Custom Portals",
   "SEO",
+  "Business Automation",
   "Other",
 ];
 
@@ -64,8 +68,8 @@ export default function ContactPage() {
       <LocalBusinessSchema />
       <PageHero
         label="Contact"
-        title="Let Us Build Something Great Together"
-        subtitle="Book a free strategy call or drop us a message. We respond within 24 hours."
+        title="Let's Discuss Your Next Project"
+        subtitle="Tell us about your business and project requirements. Our team will help you identify the right digital solution."
         green
         breadcrumbs={[{ label: "Contact" }]}
       />
@@ -183,6 +187,11 @@ export default function ContactPage() {
                   {status === "submitting" ? "Sending..." : "Send Message"}
                   <Send className="h-5 w-5" />
                 </button>
+                <p className="text-xs text-muted leading-relaxed">
+                  By submitting this form you agree to be contacted about your enquiry.
+                  Your details are used only to respond to your request — see our{" "}
+                  <Link href="/privacy-policy" className="underline hover:text-accent">privacy policy</Link>.
+                </p>
               </form>
             </FadeIn>
 
@@ -230,7 +239,7 @@ export default function ContactPage() {
                       Chat on WhatsApp
                     </div>
                     <div className="text-sm text-green-600">
-                      Usually replies within minutes
+                      Fastest way to reach us
                     </div>
                   </div>
                 </a>
@@ -263,7 +272,7 @@ export default function ContactPage() {
             <div className="rounded-2xl border border-border bg-surface overflow-hidden mt-12">
               <iframe
                 title="Optimax Studio Office Location"
-                src="https://maps.google.com/maps?q=F104+Crown+Avenue+Sector+92+Gurgaon+122505&z=15&ie=UTF8&iwloc=&output=embed"
+                src="https://maps.google.com/maps?q=104+GLS+Crown+Avenue+Wazirpur+Road+Gurugram+122505&z=15&ie=UTF8&iwloc=&output=embed"
                 width="100%"
                 height="350"
                 style={{ border: 0 }}

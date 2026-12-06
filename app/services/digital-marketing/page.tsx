@@ -81,10 +81,10 @@ const faqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "What makes Optimax Studio the best digital marketing agency in Gurgaon?",
+      name: "What does Optimax Studio's digital marketing service include?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Optimax Studio combines SEO, paid ads, social media, and performance marketing under one roof. We are a data-driven digital marketing company focused on delivering measurable ROI for every client — from startups to established brands.",
+        text: "Optimax Studio combines SEO, paid ads, social media, and performance marketing under one roof — with data-informed campaign management, conversion-focused strategy and transparent performance reporting.",
       },
     },
     {
@@ -92,7 +92,7 @@ const faqSchema = {
       name: "Do you offer digital marketing services for ecommerce businesses?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. As a specialized ecommerce digital marketing agency, we run high-ROAS Google Shopping campaigns, Meta Ads, and SEO strategies specifically built for online stores to increase traffic, conversions, and repeat purchases.",
+        text: "Yes. We manage Google Shopping campaigns, Meta Ads, and SEO strategies built for online stores — focused on qualified traffic, conversions, and repeat purchases.",
       },
     },
     {
@@ -116,7 +116,7 @@ const faqSchema = {
       name: "Are you a digital marketing agency near me in Gurgaon or Delhi NCR?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. We are based in Sector 93, Gurgaon, and serve clients across Delhi NCR including Noida, Faridabad, and South Delhi — as well as remotely across India and internationally.",
+        text: "Yes. We are based in Gurgaon (104, GLS Crown Avenue, Wazirpur Road) and serve clients across Delhi NCR and India — in person or fully remote.",
       },
     },
   ],
@@ -153,7 +153,7 @@ const services = [
     icon: TrendingUp,
     title: "Google Ads & PPC Management",
     description:
-      "Data-driven paid campaigns across Google Search, Display, and Shopping — optimized for maximum ROAS and lowest cost per lead.",
+      "Carefully planned paid campaigns across Google Search, Display, and Shopping — tracked, reported and continuously optimized.",
   },
   {
     icon: Share2,
@@ -165,7 +165,7 @@ const services = [
     icon: Target,
     title: "Performance Marketing & Retargeting",
     description:
-      "As a results-driven performance marketing company, we run retargeting funnels and lookalike audience campaigns that turn browsers into buyers.",
+      "Retargeting funnels and audience research campaigns designed to re-engage interested visitors and support conversions.",
   },
   {
     icon: Mail,
@@ -204,14 +204,14 @@ const process = [
     step: 4,
     title: "Scale",
     description:
-      "Optimize based on real ROAS data and aggressively scale what generates the highest return.",
+      "Optimize based on real performance data and scale what the numbers support.",
   },
 ];
 
 const stats = [
-  { value: "3x", label: "Average ROAS for Clients" },
-  { value: "25+", label: "Brands Scaled" },
-  { value: "60 Days", label: "To First Measurable Results" },
+  { value: "Data-Informed", label: "Campaign Management" },
+  { value: "Transparent", label: "Performance Reporting" },
+  { value: "Ongoing", label: "Optimization & Testing" },
 ];
 
 const pricing = [
@@ -253,7 +253,7 @@ const pricing = [
     description: "Full-stack performance marketing for ambitious brands.",
     features: [
       "All channels (Google, Meta, LinkedIn)",
-      "Unlimited ad spend management",
+      "Ad spend management per agreed campaign scope",
       "SEO + content strategy",
       "Email automation setup",
       "Weekly reporting + strategy call",
@@ -267,14 +267,14 @@ const pricing = [
 const faqs = [
   {
     question:
-      "What makes Optimax Studio the best digital marketing agency in Gurgaon?",
+      "What does Optimax Studio's digital marketing service include?",
     answer:
-      "Optimax Studio combines SEO, paid ads, social media, and performance marketing under one roof. We are a data-driven digital marketing company focused on delivering measurable ROI for every client — from startups to established brands.",
+      "Optimax Studio combines SEO, paid ads, social media, and performance marketing under one roof — with data-informed campaign management, conversion-focused strategy and transparent performance reporting.",
   },
   {
     question: "Do you offer digital marketing services for ecommerce businesses?",
     answer:
-      "Yes. As a specialized ecommerce digital marketing agency, we run high-ROAS Google Shopping campaigns, Meta Ads, and SEO strategies specifically built for online stores to increase traffic, conversions, and repeat purchases.",
+      "Yes. We manage Google Shopping campaigns, Meta Ads, and SEO strategies built for online stores — focused on qualified traffic, conversions, and repeat purchases.",
   },
   {
     question: "How much do your digital marketing services cost?",
@@ -290,7 +290,7 @@ const faqs = [
     question:
       "Are you a digital marketing agency near me in Gurgaon or Delhi NCR?",
     answer:
-      "Yes. We are based in Sector 93, Gurgaon, and serve clients across Delhi NCR including Noida, Faridabad, and South Delhi — as well as remotely across India and internationally.",
+      "Yes. We are based in Gurgaon (104, GLS Crown Avenue, Wazirpur Road) and serve clients across Delhi NCR and India — in person or fully remote.",
   },
 ];
 
@@ -323,7 +323,7 @@ export default function DigitalMarketingPage() {
           </FadeIn>
           <FadeIn delay={0.2}>
             <h1 className="text-[clamp(2rem,4.5vw,3.4rem)] font-bold text-white font-display leading-[1.12]">
-              Digital Marketing Agency in Gurgaon &amp; Delhi NCR
+              Digital Marketing Focused on Your Business Objectives
             </h1>
           </FadeIn>
           <FadeIn delay={0.3}>
@@ -343,10 +343,10 @@ export default function DigitalMarketingPage() {
                 <ArrowRight className="h-4 w-4" />
               </a>
               <Link
-                href="/case-studies"
+                href="/contact"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-white/10"
               >
-                See Our Results
+                Discuss Your Project
               </Link>
             </div>
           </FadeIn>
@@ -370,7 +370,7 @@ export default function DigitalMarketingPage() {
       {/* ── LOCAL SEO TRUST STRIP ── */}
       <div className="border-b border-border bg-surface-alt px-4 py-3">
         <p className="mx-auto max-w-4xl text-center text-sm text-muted">
-          📍 Based in <strong className="text-text">Gurgaon</strong> — serving clients across Delhi NCR, Mumbai, Bangalore, and internationally. In-person or fully remote.
+          📍 Based in <strong className="text-text">Gurgaon</strong> — serving clients across Delhi NCR and India. In-person or fully remote.
         </p>
       </div>
 
@@ -381,7 +381,7 @@ export default function DigitalMarketingPage() {
           {/* Intro paragraph */}
           <FadeIn>
             <p className="text-lg text-muted leading-relaxed mb-16">
-              Optimax Studio is a full-service <strong>digital marketing agency in Gurgaon</strong> that helps startups, e-commerce brands, and growing businesses dominate online. We combine SEO, Google Ads, social media, and performance marketing into a single integrated strategy — so every channel compounds your results instead of competing with them. Whether you&apos;re a local business or scaling internationally, we run your marketing as if it were our own.
+              Optimax Studio is a <strong>digital marketing agency in Gurgaon</strong> that helps startups, e-commerce brands, and growing businesses build a stronger online presence. We combine SEO, Google Ads, social media, and performance marketing into a single integrated strategy — with transparent reporting at every step.
             </p>
           </FadeIn>
 
@@ -392,10 +392,10 @@ export default function DigitalMarketingPage() {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
-                { title: "Data-Driven Results", desc: "Every campaign runs on real-time data — click-through rate, cost per lead, ROAS, and conversion rate tracked weekly." },
+                { title: "Data-Informed Campaigns", desc: "Every campaign runs on real data — click-through rate, cost per lead, and conversions tracked and reported regularly." },
                 { title: "Full-Funnel Coverage", desc: "From brand awareness at the top of the funnel to retargeting and email automation at the bottom — we cover it all." },
-                { title: "Integrated Paid & Organic", desc: "Paid media fuels immediate growth while SEO builds long-term organic traffic — both working together." },
-                { title: "No Locked Contracts", desc: "Month-to-month engagements. We earn your trust every 30 days — or you walk. No lock-ins, no hidden fees." },
+                { title: "Integrated Paid & Organic", desc: "Paid media supports immediate reach while SEO builds long-term organic foundations — both working together." },
+                { title: "No Locked Contracts", desc: "Month-to-month engagements with clear deliverables — no lock-ins, no hidden fees." },
               ].map((item, i) => (
                 <div key={i} className="flex items-start gap-3 rounded-xl border border-accent/20 bg-accent p-5">
                   <CheckCircle2 className="h-5 w-5 shrink-0 text-white/80 mt-0.5" />
@@ -502,7 +502,7 @@ export default function DigitalMarketingPage() {
               Transparent Pricing — No Hidden Fees
             </h2>
             <p className="text-base text-muted leading-relaxed mb-8">
-              Month-to-month plans, no lock-ins. Need something custom?{" "}
+              Month-to-month plans, no lock-ins. Advertising spend is separate from management fees, and actual campaign performance depends on factors including budget, competition, offer, audience and sales follow-up. Need something custom?{" "}
               <Link href="/contact" className="text-accent hover:underline font-medium">Get in touch</Link> for a tailored quote.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

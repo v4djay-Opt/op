@@ -24,11 +24,6 @@ export function LocalBusinessSchema() {
     },
     areaServed: [
       { "@type": "City", name: "Gurugram, Haryana" },
-      { "@type": "City", name: "Gorakhpur, Uttar Pradesh" },
-      { "@type": "City", name: "Lucknow, Uttar Pradesh" },
-      { "@type": "City", name: "Basti, Uttar Pradesh" },
-      { "@type": "City", name: "Deoria, Uttar Pradesh" },
-      { "@type": "City", name: "Kushinagar, Uttar Pradesh" },
       { "@type": "Country", name: "India" },
     ],
     sameAs: [

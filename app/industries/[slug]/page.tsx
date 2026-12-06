@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getIndustries, getIndustry } from "@/lib/wordpress/content";
+import { getAllIndustrySlugs, getIndustryBySlug } from "@/lib/data/industries";
 import { cmsMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FAQSection } from "@/components/ui/FAQSection";
@@ -21,15 +21,15 @@ const serviceSlugMap: Record<string, string> = {
 };
 
 const serviceDescriptionMap: Record<string, string> = {
-  "Web Design & Development": "Custom, high-performance websites built for conversions.",
-  "Digital Marketing": "Data-driven campaigns that maximize ROI and qualified traffic.",
+  "Web Design & Development": "Custom, high-performance websites built for your business.",
+  "Digital Marketing": "Performance-focused campaigns with transparent reporting.",
   "Social Media Management": "Strategic content and community management.",
   "CRM & Custom Portals": "Tailored CRM solutions for your specific workflow.",
-  "SEO": "Technical and content SEO that ranks you above competitors.",
+  "SEO": "Technical and content SEO that improves discoverability.",
 };
 
-export async function generateStaticParams() {
-  return (await getIndustries()).map((i) => ({ slug: i.slug }));
+export function generateStaticParams() {
+  return getAllIndustrySlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -38,7 +38,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const industry = await getIndustry(slug);
+  const industry = getIndustryBySlug(slug);
   if (!industry) return { title: "Not Found" };
 
   return cmsMetadata({
@@ -56,7 +56,7 @@ export default async function IndustryPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const industry = await getIndustry(slug);
+  const industry = getIndustryBySlug(slug);
   if (!industry) notFound();
 
   /* FAQPage schema for rich results */
@@ -148,16 +148,16 @@ export default async function IndustryPage({
         <div className="mx-auto max-w-6xl">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="rounded-2xl border border-accent/20 bg-accent/5 p-6 text-center">
-              <div className="text-3xl md:text-4xl font-bold text-accent font-display">40+</div>
-              <div className="text-muted mt-2 text-sm">Clients Served</div>
+              <div className="text-3xl md:text-4xl font-bold text-accent font-display">Since 2019</div>
+              <div className="text-muted mt-2 text-sm">Building Digital Solutions</div>
             </div>
             <div className="rounded-2xl border border-accent/20 bg-accent/5 p-6 text-center">
-              <div className="text-3xl md:text-4xl font-bold text-accent font-display">7</div>
-              <div className="text-muted mt-2 text-sm">Industries</div>
+              <div className="text-3xl md:text-4xl font-bold text-accent font-display">250+</div>
+              <div className="text-muted mt-2 text-sm">Websites Delivered</div>
             </div>
             <div className="rounded-2xl border border-accent/20 bg-accent/5 p-6 text-center">
-              <div className="text-3xl md:text-4xl font-bold text-accent font-display">92%</div>
-              <div className="text-muted mt-2 text-sm">Client Retention</div>
+              <div className="text-3xl md:text-4xl font-bold text-accent font-display">8+</div>
+              <div className="text-muted mt-2 text-sm">Large-Scale Applications</div>
             </div>
           </div>
         </div>
@@ -310,6 +310,29 @@ export default async function IndustryPage({
                   <ArrowRight className="h-4 w-4" />
                 </div>
               </Link>
+            </FadeIn>
+          )}
+
+          {/* Real estate campaign CTA — links to the dedicated package page */}
+          {industry.slug === "real-estate" && (
+            <FadeIn className="mb-16">
+              <div className="rounded-2xl bg-[#1a4a3a] px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                  <p className="font-semibold !text-white font-display text-lg">
+                    Real Estate Website Packages
+                  </p>
+                  <p className="text-sm !text-white/80 mt-1">
+                    Professional property websites starting at ₹9,999 — for brokers, channel partners, builders and developers.
+                  </p>
+                </div>
+                <Link
+                  href="/real-estate-website-development"
+                  className="shrink-0 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#1a4a3a] transition-all hover:bg-white/90"
+                >
+                  View Real Estate Website Packages
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
             </FadeIn>
           )}
 

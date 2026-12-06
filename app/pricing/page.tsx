@@ -5,6 +5,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { FAQSection } from "@/components/ui/FAQSection";
 import { CTABanner } from "@/components/sections/CTABanner";
+import { ArrowRight, Building2 } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -64,11 +65,11 @@ const plans = [
       "Ongoing maintenance",
       "SLA-backed support",
       "White-label options",
-      "Unlimited revisions",
+      "Revisions per agreed project scope",
       "Dedicated account manager",
       "Weekly strategy calls",
       "Custom SLA agreement",
-      "Unlimited active projects",
+      "Multiple active projects per agreement",
     ],
   },
 ];
@@ -215,6 +216,50 @@ export default function PricingPage() {
               </div>
             </FadeIn>
           </div>
+
+          {/* Clarification note — packages vs custom development */}
+          <FadeIn>
+            <p className="mt-10 text-center text-sm text-muted max-w-2xl mx-auto leading-relaxed">
+              The plans above are standardized project packages with a defined scope.
+              Fully custom website development and custom applications are quoted
+              separately based on your approved requirements.
+            </p>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* Real Estate Website Packages */}
+      <section className="pb-20 lg:pb-28 px-4 bg-surface-alt">
+        <div className="mx-auto max-w-7xl">
+          <FadeIn>
+            <div className="rounded-2xl bg-[#1a4a3a] px-8 py-8 lg:px-12 lg:py-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+              <div className="flex items-start gap-4 text-center lg:text-left flex-col lg:flex-row">
+                <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10 mx-auto lg:mx-0">
+                  <Building2 className="h-6 w-6 text-white" />
+                </div>
+                <div>
+                  <h2 className="text-xl lg:text-2xl font-bold !text-white font-display">
+                    Real Estate Website Packages
+                  </h2>
+                  <p className="text-sm !text-white/80 mt-2 max-w-xl leading-relaxed">
+                    Specialized website packages for real estate brokers, channel partners,
+                    builders and developers — with property listings, enquiry forms and
+                    WhatsApp integration built in.
+                  </p>
+                  <span className="mt-3 inline-block rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold !text-white">
+                    Starting at ₹9,999
+                  </span>
+                </div>
+              </div>
+              <Link
+                href="/real-estate-website-development"
+                className="shrink-0 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#1a4a3a] transition-all hover:bg-white/90"
+              >
+                View Real Estate Packages
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </FadeIn>
         </div>
       </section>
 

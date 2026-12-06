@@ -5,7 +5,7 @@ import Image from "next/image";
 import { ArrowRight, Clock, ChevronLeft, ChevronRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useState, useEffect, useCallback } from "react";
-import type { Post } from "@/lib/wordpress/content";
+import type { Post } from "@/lib/data/posts";
 
 interface BlogPreviewProps {
   posts: Post[];
@@ -71,7 +71,7 @@ export function BlogPreview({ posts }: BlogPreviewProps) {
             >
               {posts.map((post) => (
                 <div
-                  key={post.id}
+                  key={post.slug}
                   className="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 px-3"
                 >
                   <Link

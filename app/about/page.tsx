@@ -1,35 +1,34 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/PageHero";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { BottomCTA } from "@/components/ui/BottomCTA";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { WhyOptimax } from "@/components/sections/WhyOptimax";
 import {
   IconLayoutDashboard,
   IconSearch,
   IconSpeakerphone,
-  IconBrush,
+  IconBuilding,
   IconShoppingCart,
-  IconFileText,
+  IconAutomation,
 } from "@tabler/icons-react";
-import { Lightbulb, Users, Target, Rocket, CheckCircle2 } from "lucide-react";
+import { Clock, Eye, Rocket, ShieldCheck, TrendingUp, Users, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About Us – Full-Service Digital Agency",
+  title: "About Us — Website Development & Digital Solutions",
   description:
-    "Optimaxstudio is a full-service digital agency helping startups, e-commerce brands, and businesses worldwide. Web design, SEO, branding & more.",
+    "Optimax Studio is a technology and digital solutions agency focused on professional website development, custom web applications and business-oriented digital services. Our team has been building digital solutions since 2019.",
   keywords:
-    "full-service digital agency, web design and development, SEO services, branding agency, digital marketing agency, e-commerce solutions, startup-friendly agency, international digital agency, Optimaxstudio",
+    "website development agency, custom web applications, CRM development, real estate websites, digital marketing, SEO services, Optimax Studio",
   alternates: {
     canonical: `${SITE_URL}/about`,
   },
   openGraph: {
-    title: "About Us | Optimaxstudio – Full-Service Digital Agency",
+    title: "About Us | Optimax Studio — Website Development & Digital Solutions",
     description:
-      "Optimaxstudio is a full-service digital agency helping startups, e-commerce brands, and businesses worldwide.",
+      "Technology and digital solutions agency. Our team has been building digital solutions since 2019 — 250+ websites and 8+ large-scale applications delivered.",
     type: "website",
     url: `${SITE_URL}/about`,
     siteName: "Optimax Studio",
@@ -41,10 +40,10 @@ export const metadata: Metadata = {
 const orgSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Optimaxstudio",
+  name: "Optimax Studio",
   url: SITE_URL,
   description:
-    "Full-service digital agency offering web design, development, SEO, branding, and digital marketing.",
+    "Technology and digital solutions agency offering professional website development, custom web applications, CRM solutions and digital marketing.",
   address: {
     "@type": "PostalAddress",
     streetAddress: "104, GLS Crown Avenue, Wazirpur Road",
@@ -57,7 +56,7 @@ const orgSchema = {
     "@type": "ContactPoint",
     telephone: "+91-89570-79052",
     contactType: "sales",
-    areaServed: ["IN", "US", "GB", "AE"],
+    areaServed: ["IN"],
     availableLanguage: ["English", "Hindi"],
   },
   sameAs: [
@@ -71,7 +70,7 @@ const orgSchema = {
 const aboutSchema = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
-  name: "About Optimaxstudio",
+  name: "About Optimax Studio",
   url: `${SITE_URL}/about`,
   mainEntity: orgSchema,
 };
@@ -79,61 +78,66 @@ const aboutSchema = {
 const services = [
   {
     title: "Web Design & Development",
-    desc: "Fast, beautiful, mobile-ready websites built to convert. Our web design and development services use Next.js, Tailwind, and modern stacks — SEO-ready from day one.",
+    desc: "Responsive, performance-focused business websites, landing pages and website redesigns — SEO-ready from day one.",
     Icon: IconLayoutDashboard,
   },
   {
-    title: "Search Engine Optimization (SEO)",
-    desc: "Get found on Google by the right people at the right time. Our SEO services include technical SEO, content strategy, and link building to rank and drive organic traffic.",
-    Icon: IconSearch,
+    title: "Real Estate Website Development",
+    desc: "Property websites, project landing pages and enquiry systems for brokers, channel partners, builders and developers.",
+    Icon: IconBuilding,
   },
   {
-    title: "Digital Marketing",
-    desc: "Social media, paid ads, and email campaigns that drive real growth. Full-funnel campaigns across Google Ads, Meta, and LinkedIn optimised for cost per lead.",
-    Icon: IconSpeakerphone,
+    title: "Custom Web Applications & CRM",
+    desc: "Custom web applications, CRM solutions and business portals designed around your workflows and requirements.",
+    Icon: IconAutomation,
   },
   {
-    title: "Graphic Design & Branding",
-    desc: "Logos, brand identities, and visuals that make you memorable. We create cohesive brand systems that stand out in crowded markets.",
-    Icon: IconBrush,
-  },
-  {
-    title: "E-commerce Solutions",
-    desc: "Online stores built for sales, speed, and seamless shopping. Our e-commerce solutions help you convert visitors into loyal customers.",
+    title: "E-commerce Development",
+    desc: "Online stores built for speed and smooth shopping experiences, with the integrations your business needs.",
     Icon: IconShoppingCart,
   },
   {
-    title: "Content Strategy",
-    desc: "Words and visuals that connect with your audience and rank on search. We plan content that builds authority and drives engagement.",
-    Icon: IconFileText,
+    title: "Digital Marketing & SEO",
+    desc: "Google and Meta campaigns, technical SEO, content optimization and transparent performance reporting.",
+    Icon: IconSearch,
+  },
+  {
+    title: "Social Media & Automation",
+    desc: "Content planning, publishing, brand communication and business process automation that saves manual effort.",
+    Icon: IconSpeakerphone,
   },
 ];
 
 const values = [
   {
-    title: "We listen first",
-    desc: "Every project starts with understanding your goals, your audience, and your vision. No cookie-cutter solutions here.",
+    title: "Quality",
+    desc: "We hold our work to a professional standard — from design details to clean, maintainable code.",
+    icon: CheckCircle2,
+  },
+  {
+    title: "Transparency",
+    desc: "Clear pricing, honest timelines and straightforward communication at every step of the project.",
+    icon: Eye,
+  },
+  {
+    title: "Security",
+    desc: "Secure development practices, role-based access and careful handling of your business data.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Reliability",
+    desc: "Agreed milestones, dependable delivery and post-launch support you can count on.",
+    icon: Clock,
+  },
+  {
+    title: "Customer Focus",
+    desc: "Every project starts with understanding your requirements — the solution is built around your business.",
     icon: Users,
   },
   {
-    title: "We're a full-service team",
-    desc: "You don't need to manage five different vendors. Strategy, design, development, marketing — we do it all under one roof.",
-    icon: Lightbulb,
-  },
-  {
-    title: "We work globally",
-    desc: "Our clients are based in India, the US, UK, UAE, and beyond. We understand diverse markets and build solutions that work worldwide.",
-    icon: Rocket,
-  },
-  {
-    title: "We're results-driven",
-    desc: "Pretty designs are great, but we care more about what those designs actually do for your business — traffic, leads, and sales.",
-    icon: Target,
-  },
-  {
-    title: "We keep it simple",
-    desc: "No confusing jargon, no unnecessary complexity. We communicate clearly and keep you in the loop at every step.",
-    icon: CheckCircle2,
+    title: "Continuous Improvement",
+    desc: "We keep refining our process, our technology and the results we deliver for every project.",
+    icon: TrendingUp,
   },
 ];
 
@@ -147,8 +151,8 @@ export default function AboutPage() {
 
       <PageHero
         label="Company"
-        title="Turning Ideas into Digital Masterpieces"
-        subtitle="We're Optimaxstudio — a passionate team of designers, developers, and digital strategists who believe every great business deserves an equally great online presence. Whether you're a scrappy startup finding your footing or an established brand ready to scale globally, we're here to make it happen."
+        title="Building Digital Solutions Since 2019"
+        subtitle="Optimax Studio is a technology and digital solutions agency focused on professional website development, custom web applications and business-oriented digital services."
         subtitleClassName="mt-4 md:mt-6 text-base md:text-lg text-muted max-w-[600px] mx-auto leading-[1.8] text-center"
         breadcrumbs={[{ label: "About" }]}
       />
@@ -160,35 +164,26 @@ export default function AboutPage() {
             <h2 className="text-2xl md:text-3xl font-bold text-text font-display mb-6">
               Who We Are
             </h2>
-            <img
-              src="https://images.unsplash.com/photo-1522071820081-009f012c6c71?auto=format&fit=crop&w=1200&q=80"
-              alt="Optimaxstudio diverse creative team collaborating in a modern minimal office"
-              className="w-full rounded-xl mb-8 object-cover aspect-[21/9]"
-              loading="lazy"
-            />
             <div className="space-y-4 text-base text-muted leading-relaxed max-w-3xl">
               <p>
-                At Optimaxstudio, we're not just another{" "}
-                <strong>full-service digital agency</strong> — we're your creative
-                and tech partner. From crafting stunning websites to running
-                powerful marketing campaigns, we handle everything under one roof
-                so you can focus on what you do best: running your business.
+                Optimax Studio is a technology and digital solutions agency
+                focused on professional website development, custom web
+                applications and business-oriented digital services.
               </p>
               <p>
-                We work with small businesses, growing startups, e-commerce
-                brands, and mid-size companies across the world. Our team brings
-                together creativity, strategy, and technology to deliver
-                results that actually matter. As a{" "}
-                <strong>startup-friendly agency</strong>, we understand tight
-                budgets and big ambitions — and we build solutions that grow
-                with you.
+                Our team has been working in technology and website development
+                since 2019, with experience delivering{" "}
+                <strong>250+ websites</strong> and{" "}
+                <strong>8+ large-scale applications</strong>. We combine
+                thoughtful design, modern development practices and practical
+                business understanding to create digital solutions aligned with
+                the requirements of each client.
               </p>
               <p>
-                Based in Gurgaon, India, we serve clients across Delhi NCR,
-                Mumbai, Bangalore, and internationally — including the US, UK, and
-                UAE. Our <strong>international digital agency</strong> experience
-                means we understand diverse markets and build solutions that work
-                worldwide.
+                Our expertise includes real estate websites, custom business
+                portals, CRM solutions, e-commerce platforms and digital
+                marketing services. Based in Gurgaon, we work with businesses
+                across Delhi NCR and India — in person or fully remote.
               </p>
             </div>
           </FadeIn>
@@ -199,9 +194,9 @@ export default function AboutPage() {
               Everything Your Brand Needs, Under One Roof
             </h2>
             <p className="text-base text-muted leading-relaxed max-w-3xl mb-6">
-              We offer end-to-end digital solutions tailored to your goals. As a
-              leading <strong>digital marketing agency</strong> and{" "}
-              <strong>branding agency</strong>, our services include:
+              We offer end-to-end digital solutions tailored to your goals —
+              from your first business website to custom software built around
+              your operations:
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {services.map((item) => (
@@ -228,11 +223,11 @@ export default function AboutPage() {
           {/* Why Choose Us */}
           <FadeIn className="mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-text font-display mb-6">
-              Why Businesses Trust Optimaxstudio
+              Why Businesses Choose Optimax Studio
             </h2>
             <p className="text-base text-muted leading-relaxed max-w-3xl mb-6">
               We know you have options — and we don't take your trust lightly.
-              Here's what makes Optimaxstudio different:
+              Here's what we hold ourselves to on every project:
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {values.map((item) => (
@@ -267,16 +262,14 @@ export default function AboutPage() {
             </h2>
             <div className="rounded-2xl border border-border bg-surface-alt p-6 md:p-8">
               <p className="text-lg text-text font-display font-medium leading-relaxed mb-4">
-                To help businesses of every size show up powerfully online — with
-                design that inspires, technology that performs, and strategy that
-                grows.
+                To build digital solutions that genuinely serve each client's
+                business — with thoughtful design, reliable technology and
+                honest communication.
               </p>
               <p className="text-base text-muted leading-relaxed">
-                Whether you need a <strong>branding agency</strong> to redefine
-                your identity, a <strong>digital marketing agency</strong> to
-                scale your reach, or a team for{" "}
-                <strong>web design and development</strong> that converts —
-                Optimaxstudio is built to deliver.
+                Whether you need a professional website, a custom business
+                application or a practical digital marketing plan — Optimax
+                Studio is built to deliver.
               </p>
             </div>
           </FadeIn>
@@ -288,15 +281,14 @@ export default function AboutPage() {
             </h2>
             <div className="space-y-4 text-base text-muted leading-relaxed max-w-3xl">
               <p>
-                We envision a world where every business — no matter how big or
-                small — has access to world-class digital tools and expertise to
-                compete, connect, and thrive.
+                We want every business — no matter how big or small — to have
+                access to professional digital tools and practical technology
+                that helps it operate better.
               </p>
               <p>
-                From <strong>e-commerce solutions</strong> for growing brands to{" "}
-                <strong>SEO services</strong> that level the playing field against
-                bigger competitors, we believe technology should be a force
-                multiplier for every entrepreneur.
+                From a first business website to a custom CRM or business
+                portal, we believe good technology should be well-built,
+                honestly priced and genuinely useful.
               </p>
             </div>
           </FadeIn>
@@ -309,7 +301,7 @@ export default function AboutPage() {
             <div className="rounded-2xl border border-border overflow-hidden mb-6">
               <iframe
                 title="Optimax Studio Office Location"
-                src="https://maps.google.com/maps?q=F104+Crown+Avenue+Sector+93+Gurgaon+122505&z=15&ie=UTF8&iwloc=&output=embed"
+                src="https://maps.google.com/maps?q=104+GLS+Crown+Avenue+Wazirpur+Road+Gurugram+122505&z=15&ie=UTF8&iwloc=&output=embed"
                 width="100%"
                 height="300"
                 style={{ border: 0 }}
@@ -362,10 +354,10 @@ export default function AboutPage() {
                   <Rocket className="h-5 w-5" />
                 </Link>
                 <Link
-                  href="/case-studies"
+                  href="/services"
                   className="w-full md:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface-alt px-8 py-4 text-base font-semibold text-text transition-all hover:bg-white hover:shadow-card"
                 >
-                  View Our Work
+                  Explore Our Services
                 </Link>
               </div>
             </div>

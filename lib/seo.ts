@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { SITE_NAME } from "@/lib/site";
-import type { Seo } from "@/lib/wordpress/content";
+
+export interface Seo {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
 
 function clamp(text: string, max = 160): string {
   return text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
@@ -20,7 +25,7 @@ export function cmsMetadata({
   description: string;
   seo?: Seo;
   image?: string;
-  article?: { publishedTime: string; modifiedTime: string; authors?: string[] };
+  article?: { publishedTime: string; modifiedTime?: string; authors?: string[] };
 }): Metadata {
   const metaTitle = seo?.title || title;
   const metaDescription = clamp(seo?.description || description);

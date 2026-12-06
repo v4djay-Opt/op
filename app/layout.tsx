@@ -22,11 +22,11 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Optimax Studio — Digital Agency",
+    default: "Optimax Studio | Website Development & Custom Software Solutions",
     template: "%s | Optimax Studio",
   },
   description:
-    "We build digital machines that generate revenue. Web design, development, marketing, and custom CRM solutions.",
+    "Professional website development, custom web applications and digital solutions. Building technology since 2019, with experience delivering 250+ websites and 8+ large-scale applications.",
   manifest: "/site.webmanifest",
   icons: {
     icon: [
@@ -46,17 +46,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Optimax Studio",
-    title: "Optimax Studio — Digital Agency",
+    title: "Optimax Studio | Website Development & Custom Software Solutions",
     description:
-      "We build digital machines that generate revenue. Web design, development, marketing, and custom CRM solutions.",
+      "Professional website development, custom web applications and digital solutions. Building technology since 2019, with experience delivering 250+ websites and 8+ large-scale applications.",
     url: SITE_URL,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Optimax Studio — Digital Agency",
+    title: "Optimax Studio | Website Development & Custom Software Solutions",
     description:
-      "We build digital machines that generate revenue. Web design, development, marketing, and custom CRM solutions.",
+      "Professional website development, custom web applications and digital solutions. Building technology since 2019, with experience delivering 250+ websites and 8+ large-scale applications.",
   },
 };
 

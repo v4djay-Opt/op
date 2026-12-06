@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/PageHero";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { getIndustries } from "@/lib/wordpress/content";
+import { industries } from "@/lib/data/industries";
 import {
   ArrowRight,
   Building2,
@@ -40,8 +40,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function IndustriesPage() {
-  const industries = await getIndustries();
+export default function IndustriesPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -64,7 +63,7 @@ export default async function IndustriesPage() {
       <PageHero
         label="Industries"
         title="Solutions Tailored to Your Industry"
-        subtitle="From real estate CRMs to school management systems — we've built digital solutions for 40+ businesses across 7 industries in India."
+        subtitle="From real estate technology to school management systems — our team builds websites and custom applications tailored to how each industry works."
         green
         breadcrumbs={[{ label: "Industries" }]}
       />

@@ -2,6 +2,7 @@ import { Hero } from "@/components/sections/Hero";
 import { ServicesStrip } from "@/components/sections/ServicesStrip";
 import { StatsRow } from "@/components/sections/StatsRow";
 import { Industries } from "@/components/sections/Industries";
+import { RealEstatePromo } from "@/components/sections/RealEstatePromo";
 import { CaseStudies } from "@/components/sections/CaseStudies";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { IntegrationsGrid } from "@/components/sections/IntegrationsGrid";
@@ -10,11 +11,18 @@ import { FAQ } from "@/components/sections/FAQ";
 import { CTABanner } from "@/components/sections/CTABanner";
 import { LocalBusinessSchema } from "@/components/seo/LocalBusinessSchema";
 import { SITE_URL } from "@/lib/site";
-import { getCaseStudies, getFaqs, getPosts } from "@/lib/wordpress/content";
+import { publishedPosts } from "@/lib/data/posts";
+import { publishedCaseStudies } from "@/lib/data/case-studies";
+import { homeFaqs } from "@/lib/data/faqs";
 import type { CaseStudyCard } from "@/components/sections/CaseStudies";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  title: {
+    absolute: "Optimax Studio | Website Development & Custom Software Solutions",
+  },
+  description:
+    "Professional website development, custom web applications and digital solutions. Building technology since 2019, with experience delivering 250+ websites and 8+ large-scale applications.",
   alternates: { canonical: "/" },
 };
 
@@ -28,7 +36,7 @@ const jsonLd = {
       url: SITE_URL,
       logo: `${SITE_URL}/web-app-manifest-512x512.png`,
       description:
-        "We build digital machines that generate revenue. Web design, development, marketing, and custom CRM solutions.",
+        "Professional website development, custom web applications and digital solutions. Team experience in technology since 2019, with 250+ websites and 8+ large-scale applications delivered.",
       contactPoint: {
         "@type": "ContactPoint",
         telephone: "+91-89570-79052",
@@ -53,9 +61,8 @@ const jsonLd = {
   ],
 };
 
-export default async function Home() {
-  const [posts, caseStudies, faqs] = await Promise.all([getPosts(), getCaseStudies(), getFaqs("home")]);
-  const cases: CaseStudyCard[] = caseStudies.map((c) => ({
+export default function Home() {
+  const cases: CaseStudyCard[] = publishedCaseStudies.map((c) => ({
     client: c.client,
     industry: c.industry,
     result: c.result,
@@ -77,11 +84,12 @@ export default async function Home() {
       <ServicesStrip />
       <StatsRow />
       <Industries />
+      <RealEstatePromo />
       <CaseStudies cases={cases} />
       <Testimonials />
-      <FAQ items={faqs} />
+      <FAQ items={homeFaqs} />
       <IntegrationsGrid />
-      <BlogPreview posts={posts} />
+      <BlogPreview posts={publishedPosts} />
       <CTABanner />
     </>
   );
