@@ -45,7 +45,7 @@ app.prepare().then(() => {
       // doesn't get an HTML error page served as JS (which causes the
       // "MIME type not executable" console error).
       if (pathname.startsWith("/_next/static/") && (ext === ".js" || ext === ".css")) {
-        const filePath = path.join(__dirname, ".next", pathname.replace("/_next/", ""));
+        const filePath = path.join(__dirname, ".next", decodeURIComponent(pathname).replace("/_next/", ""));
         if (!fs.existsSync(filePath)) {
           res.statusCode = 404;
           res.setHeader("Content-Type", MIME_TYPES[ext]);
