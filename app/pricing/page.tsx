@@ -8,9 +8,9 @@ import { CTABanner } from "@/components/sections/CTABanner";
 import { ArrowRight, Building2 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Pricing",
+  title: "Website and Digital Service Pricing",
   description:
-    "Simple, transparent pricing for web design, development, digital marketing, and CRM solutions. No hidden fees.",
+    "Compare Optimax Studio's published project packages and check which scope fits your website or digital service needs.",
   alternates: { canonical: "/pricing" },
 };
 

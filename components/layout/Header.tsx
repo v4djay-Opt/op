@@ -40,10 +40,11 @@ const industryItems = [
   { label: "Corporate", href: "/industries/corporate", description: "Internal portals, workflows & executive dashboards", icon: Briefcase },
 ];
 
-/* Blog and Case Studies are temporarily hidden from navigation until
- * genuine published content exists — the routes remain functional. */
+/* Blog is live with the first published batch; Case Studies stays hidden
+ * until approved case studies exist. */
 const plainLinks = [
   { label: "Home", href: "/" },
+  { label: "Blog", href: "/blog" },
   { label: "Pricing", href: "/pricing" },
   { label: "Contact", href: "/contact" },
 ];

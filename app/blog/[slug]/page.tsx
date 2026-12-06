@@ -79,7 +79,7 @@ export default async function BlogPostPage({
           name: "Optimax Studio",
           logo: {
             "@type": "ImageObject",
-            url: `${SITE_URL}/logo.png`,
+            url: `${SITE_URL}/images/logo.png`,
           },
         },
         datePublished: post.publishedAt,

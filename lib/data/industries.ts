@@ -50,6 +50,11 @@ export const industries: Industry[] = [
       "SEO",
     ],
     relevantProducts: ["Real Estate CRM"],
+    seo: {
+      title: "Real Estate Technology and Lead Workflows",
+      description:
+        "Explore websites, CRM and enquiry workflows for real estate builders, brokers and channel partners.",
+    },
     faqs: [
       {
         question: "Can the CRM handle multiple agents?",
@@ -110,6 +115,11 @@ export const industries: Industry[] = [
       "SEO",
     ],
     relevantProducts: ["School Management System"],
+    seo: {
+      title: "School Websites and Admission Portals",
+      description:
+        "Plan a school website with clear information for parents, admission enquiries and role-based portal workflows.",
+    },
     faqs: [
       {
         question: "Can parents pay fees online?",
@@ -170,6 +180,11 @@ export const industries: Industry[] = [
       "SEO",
     ],
     relevantProducts: ["Hospital Management System"],
+    seo: {
+      title: "Website Development for Clinics and Healthcare",
+      description:
+        "Plan a healthcare website with accessible practice information, an appointment enquiry route and secure workflow planning.",
+    },
     faqs: [
       {
         question: "Is patient data HIPAA compliant?",
@@ -230,6 +245,11 @@ export const industries: Industry[] = [
       "Web Design & Development",
     ],
     relevantProducts: ["Gym Management System"],
+    seo: {
+      title: "Websites for Gyms and Fitness Businesses",
+      description:
+        "Help members explore classes, memberships and enquiries with a website designed around your fitness business.",
+    },
     faqs: [
       {
         question: "Can members book classes through the app?",
@@ -290,6 +310,11 @@ export const industries: Industry[] = [
       "SEO",
     ],
     relevantProducts: ["Interior Design CRM"],
+    seo: {
+      title: "Portfolio Websites for Interior Designers",
+      description:
+        "Present approved projects with an interior design portfolio website and a clear route for prospective clients to enquire.",
+    },
     faqs: [
       {
         question: "Can clients approve designs in the portal?",
@@ -350,6 +375,11 @@ export const industries: Industry[] = [
       "Social Media Management",
     ],
     relevantProducts: [],
+    seo: {
+      title: "Ecommerce Website Development for Retailers",
+      description:
+        "Plan an online storefront around your products, checkout, payments and fulfilment requirements.",
+    },
     faqs: [
       {
         question: "Which platforms do you build stores on?",
@@ -410,6 +440,11 @@ export const industries: Industry[] = [
       "Digital Marketing",
     ],
     relevantProducts: [],
+    seo: {
+      title: "Corporate Website Development",
+      description:
+        "Present your organisation, capabilities and contact options with a clear corporate website for customers and partners.",
+    },
     faqs: [
       {
         question: "Can you integrate with our existing ERP?",

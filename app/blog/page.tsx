@@ -5,9 +5,9 @@ import { publishedPosts } from "@/lib/data/posts";
 import { BlogGrid } from "./BlogGrid";
 
 export const metadata: Metadata = {
-  title: "Blog",
+  title: "Blog — Websites, CRM and Marketing",
   description:
-    "Insights on digital marketing, web design, CRM, and growth strategies from the Optimax team.",
+    "Practical buying and implementation guides for websites, real estate technology, search, CRM and digital campaigns.",
   alternates: { canonical: "/blog" },
 };
 

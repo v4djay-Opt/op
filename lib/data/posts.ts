@@ -1,5 +1,6 @@
 import type { Seo } from "@/lib/seo";
 import { readingTimeMinutes } from "@/lib/html";
+import { optimaxSeoPosts } from "@/lib/data/seo-posts";
 
 /*
  * Blog posts — managed manually in code.
@@ -49,7 +50,17 @@ export interface Post {
   seo?: Seo;
 }
 
-export const posts: Post[] = [];
+/* Manually-authored posts live here; the SEO batch is merged from seo-posts.ts.
+ * Incoming records whose slug collides with a manual post are rejected —
+ * manually-authored entries always win. */
+const manualPosts: Post[] = [];
+
+const manualSlugs = new Set(manualPosts.map((p) => p.slug));
+
+export const posts: Post[] = [
+  ...manualPosts,
+  ...optimaxSeoPosts.filter((p) => !manualSlugs.has(p.slug)),
+];
 
 const hydrate = (p: Post): Post => ({
   ...p,
