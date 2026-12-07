@@ -53,6 +53,14 @@
 
 Allowlist documented in `README.md`: `app/ components/ lib/ public/ .htaccess next.config.ts package.json package-lock.json postcss.config.mjs server.js tsconfig.json` + `.next/` if the host runs the artifact, plus env values via panel (not files). Excludes: `.git`, `.env*`, node_modules (if host installs), archives, tsbuildinfo, OS files.
 
+## 4b. SECOND-PASS ADDITIONS (2026-12-07)
+
+- **F12 Medium (fixed):** API routes accepted unbounded bodies — 5MB JSON parsed before rejection. `Content-Length > 64KB → 413` guard added to all 3 POST routes; retested: 5MB → **413**.
+- **Images optimized:** 5 service hero PNGs (1.2–1.5MB each, 6.9MB total) → WebP q82 = **334KB total (~95% smaller)**, refs updated, PNGs removed. Served `image/webp` 200.
+- **Extended secret scan:** `.env.local` never in git history (`git log --all` empty); zero key patterns (re_, rzp_live, key secrets, PEM) in `.next/static` client chunks.
+- **Sourcemaps:** 137 `.map` files exist locally in `.next` but return **404** over HTTP — not publicly exposed.
+- `og/*.jpg` confirmed referenced (service-page OG images) — kept. `-process.jpg` series referenced — kept.
+
 ## 5. REMAINING OWNER ITEMS
 
 1. Approve/remove `/api/payment` + `/payment/success` (F5) — no live caller
