@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Optimax Studio Website
 
-## Getting Started
+Production Next.js website for Optimax Studio — services, industries, portfolio,
+10 case studies, 20 SEO articles, and the `/real-estate-website-development`
+campaign landing page.
 
-First, run the development server:
+## Stack
+
+- Next.js 16.5 (App Router, static prerender) + React 19 + TypeScript
+- Tailwind CSS 4 · lucide-react / @tabler/icons-react / simple-icons
+- Framer Motion, GSAP · Resend (contact emails) · Custom `server.js`
+  (Hostinger Passenger / liteSpeed Node)
+
+## Commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev          # dev server
+npm run build        # production build (.next)
+npm run lint         # eslint
+npx tsc --noEmit     # typecheck
+PORT=3100 NODE_ENV=production node server.js   # local production server
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Restart `server.js` after every build — the server caches chunk references.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Content management (no CMS)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All content lives in TypeScript data files under `lib/data/`:
 
-## Learn More
+- `seo-posts.ts` — 20 blog articles (bodyHtml, metadata, covers in `public/images/blog/`)
+- `services.ts` · `industries.ts` · `case-studies.ts` · `portfolio.ts`
+- `real-estate-landing.ts` — campaign data (packages, packagesConfig)
 
-To learn more about Next.js, take a look at the following resources:
+Edit data files → `npm run build` → restart `server.js`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Environment (.env.local, never commit)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `RESEND_API_KEY` (required for forms), `FROM_EMAIL`, `TO_EMAIL`
+- `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` (only if payment endpoint enabled)
+- `NEXT_PUBLIC_GA_ID` etc. — public analytics identifiers only
 
-## Deploy on Vercel
+See `.env.example`. Private secrets must never use `NEXT_PUBLIC_`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment (Hostinger Passenger)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Serve `server.js` via Passenger (see `.htaccess`). Deploy only:
+
+    app/  components/  lib/  public/  .env.production values (env, not files)
+    .htaccess  next.config.ts  package.json  package-lock.json
+    postcss.config.mjs  server.js  tsconfig.json  .next/ (if host does not build)
+
+Never deploy: `.env*`, `.git`, `node_modules` (if host runs `npm install`),
+reports/research archives, `*.tsbuildinfo`, OS files.
+
+Security: CSP + headers in `next.config.ts`; HSTS must be enabled at the
+host level once the full domain/subdomain setup is verified. Rate limiting in
+API routes is per-process — under Passenger multi-process it is best-effort.
