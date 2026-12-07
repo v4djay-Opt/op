@@ -4,6 +4,7 @@ import { getAllIndustrySlugs, getIndustryBySlug } from "@/lib/data/industries";
 import { cmsMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FAQSection } from "@/components/ui/FAQSection";
+import { RelatedGuides } from "@/components/ui/RelatedGuides";
 import { BottomCTA } from "@/components/ui/BottomCTA";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { XCircle, CheckCircle2, ArrowRight, TrendingUp } from "lucide-react";
@@ -291,15 +292,17 @@ export default async function IndustryPage({
                 <span className="inline-flex self-start items-center rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent mb-3">
                   {industry.name}
                 </span>
-                <div className="flex items-center gap-2 mb-2">
-                  <TrendingUp className="h-5 w-5 text-accent" />
-                  <span className="text-2xl font-bold text-accent font-display">
-                    {industry.caseStudy.result}
-                  </span>
-                  <span className="text-sm text-muted">
-                    {industry.caseStudy.metric}
-                  </span>
-                </div>
+                {industry.caseStudy.result && (
+                  <div className="flex items-center gap-2 mb-2">
+                    <TrendingUp className="h-5 w-5 text-accent" />
+                    <span className="text-2xl font-bold text-accent font-display">
+                      {industry.caseStudy.result}
+                    </span>
+                    <span className="text-sm text-muted">
+                      {industry.caseStudy.metric}
+                    </span>
+                  </div>
+                )}
                 <h3 className="text-base font-semibold text-text group-hover:text-accent transition-colors">
                   {industry.caseStudy.client}
                 </h3>
@@ -312,6 +315,11 @@ export default async function IndustryPage({
                 </div>
               </Link>
             </FadeIn>
+          )}
+
+          {/* Related reading */}
+          {industry.relatedLinks && industry.relatedLinks.length > 0 && (
+            <RelatedGuides links={industry.relatedLinks} title="Related Reading" />
           )}
 
           {/* Real estate campaign CTA — links to the dedicated package page */}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FAQSection } from "@/components/ui/FAQSection";
 import { BottomCTA } from "@/components/ui/BottomCTA";
+import { RelatedGuides } from "@/components/ui/RelatedGuides";
 import { FadeIn } from "@/components/ui/FadeIn";
 import {
   CheckCircle2,
@@ -579,6 +580,11 @@ export default function SEOPage() {
           </div>
 
           {/* Bottom CTA */}
+          <RelatedGuides links={[
+    { href: "/blog/seo-services-cost-india", label: "SEO Services Cost in India: What Should a Monthly Package Include?" },
+    { href: "/blog/seo-friendly-website-design", label: "SEO-Friendly Website Design: A Checklist Before Launch" },
+    { href: "/blog/local-seo-small-business", label: "Local SEO for Small Businesses: A Gurugram and Delhi NCR Checklist" },
+  ]} />
           <BottomCTA
             title="Ready to strengthen your organic search foundations?"
             subtitle="Get a free SEO consultation — no pushy sales, just a straight conversation."

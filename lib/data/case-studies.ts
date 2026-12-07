@@ -53,6 +53,8 @@ export interface CaseStudy {
   imageAlt?: string;
   /** Slug of the matching entry in lib/data/portfolio.ts. */
   portfolioSlug?: string;
+  /** Relevant service/industry page for the sidebar cross-link. */
+  relatedService?: { label: string; href: string };
   /** "full" = editorial depth; "showcase" = shorter evidence-based write-up. */
   format?: "full" | "showcase";
   featured?: boolean;
@@ -115,6 +117,7 @@ export const caseStudies: CaseStudy[] = [
     mobileImage: "/images/portfolio/palm-city-haridwar/mobile.webp",
     imageAlt: "Palm City Haridwar landing page hero with site-visit booking form",
     portfolioSlug: "palm-city-haridwar",
+    relatedService: { label: "Real Estate Website Package", href: "/real-estate-website-development" },
     format: "full",
     featured: true,
     attribution: PREV,
@@ -169,6 +172,7 @@ export const caseStudies: CaseStudy[] = [
     mobileImage: "/images/portfolio/vantara-farms/mobile.webp",
     imageAlt: "Vantara Farms website hero presenting a farmhouse development near Haridwar",
     portfolioSlug: "vantara-farms",
+    relatedService: { label: "Real Estate Website Package", href: "/real-estate-website-development" },
     format: "full",
     featured: false,
     attribution: PREV,
@@ -225,6 +229,7 @@ export const caseStudies: CaseStudy[] = [
     mobileImage: "/images/portfolio/urban-roots-realty/mobile.webp",
     imageAlt: "Urban Roots Realty homepage with featured residential and commercial listings",
     portfolioSlug: "urban-roots-realty",
+    relatedService: { label: "Real Estate Website Package", href: "/real-estate-website-development" },
     format: "full",
     featured: true,
     attribution: PREV,
@@ -278,6 +283,7 @@ export const caseStudies: CaseStudy[] = [
     mobileImage: "/images/portfolio/wave-india-realty/mobile.webp",
     imageAlt: "Wave India Realty homepage featuring property listings and neighbourhood highlights",
     portfolioSlug: "wave-india-realty",
+    relatedService: { label: "Real Estate Website Package", href: "/real-estate-website-development" },
     format: "full",
     featured: false,
     attribution: PREV,
@@ -332,6 +338,7 @@ export const caseStudies: CaseStudy[] = [
     mobileImage: "/images/portfolio/investors-first/mobile.webp",
     imageAlt: "Investors First homepage with premium Gurugram property listings",
     portfolioSlug: "investors-first",
+    relatedService: { label: "Real Estate Website Package", href: "/real-estate-website-development" },
     format: "full",
     featured: false,
     attribution: PREV,
@@ -387,6 +394,7 @@ export const caseStudies: CaseStudy[] = [
     mobileImage: "/images/portfolio/viha-realtors/mobile.webp",
     imageAlt: "VIHA Realtors homepage with location-based property browsing",
     portfolioSlug: "viha-realtors",
+    relatedService: { label: "Real Estate Website Package", href: "/real-estate-website-development" },
     format: "full",
     featured: false,
     attribution: PREV,
@@ -438,6 +446,7 @@ export const caseStudies: CaseStudy[] = [
     mobileImage: "/images/portfolio/shree-ganesh-realty/mobile.webp",
     imageAlt: "Shree Ganesh Realty homepage offering real estate advisory and interiors",
     portfolioSlug: "shree-ganesh-realty",
+    relatedService: { label: "Real Estate Website Package", href: "/real-estate-website-development" },
     format: "full",
     featured: false,
     attribution: PREV,
@@ -495,6 +504,7 @@ export const caseStudies: CaseStudy[] = [
     mobileImage: "/images/portfolio/dream-home-interio/mobile.webp",
     imageAlt: "Dream Home Interio homepage for a Gurugram interior design studio",
     portfolioSlug: "dream-home-interio",
+    relatedService: { label: "Interior Design Websites", href: "/industries/interior-design" },
     format: "full",
     featured: true,
     attribution: PREV,
@@ -550,6 +560,7 @@ export const caseStudies: CaseStudy[] = [
     mobileImage: "/images/portfolio/gemfusions/mobile.webp",
     imageAlt: "GemFusions storefront homepage for gemstones and spiritual jewellery",
     portfolioSlug: "gemfusions",
+    relatedService: { label: "Retail & E-commerce Solutions", href: "/industries/retail-ecommerce" },
     format: "full",
     featured: true,
     attribution: PREV,
@@ -606,6 +617,7 @@ export const caseStudies: CaseStudy[] = [
     mobileImage: "/images/portfolio/inoovate-home-interior/mobile.webp",
     imageAlt: "Inoovate Home Interior homepage for a Delhi NCR interior design studio",
     portfolioSlug: "inoovate-home-interior",
+    relatedService: { label: "Interior Design Websites", href: "/industries/interior-design" },
     format: "full",
     featured: false,
     attribution: PREV,

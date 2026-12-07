@@ -12,7 +12,8 @@ export interface Industry {
   relevantServices: string[];
   relevantProducts: string[];
   faqs: { question: string; answer: string }[];
-  caseStudy?: { client: string; result: string; metric: string; description: string; slug: string };
+  caseStudy?: { client: string; result?: string; metric?: string; description: string; slug: string };
+  relatedLinks?: { href: string; label: string }[];
   modifiedAt?: string;
   seo?: Seo;
 }
@@ -20,6 +21,12 @@ export interface Industry {
 export const industries: Industry[] = [
   {
     slug: "real-estate",
+    caseStudy: { client: "Urban Roots Realty", description: "A Gurgaon and NCR property portal with dual residential-commercial listings and neighbourhood pages — delivered by the Optimax Studio team.", slug: "urban-roots-realty-portal" },
+    relatedLinks: [
+      { href: "/blog/real-estate-website-cost-india", label: "Real Estate Website Development Cost in India" },
+      { href: "/blog/real-estate-website-features", label: "Essential Real Estate Website Features" },
+      { href: "/portfolio", label: "View our real estate portfolio" },
+    ],
     name: "Real Estate",
     tagline: "Technology & Digital Solutions for Real Estate Businesses",
     description: "Professional websites, property landing pages, custom business applications and technology solutions for real estate brokers, channel partners, builders and developers.",
@@ -85,6 +92,10 @@ export const industries: Industry[] = [
   },
   {
     slug: "schools-education",
+    relatedLinks: [
+      { href: "/blog/website-development-cost-india", label: "Website Development Cost in India" },
+      { href: "/blog/choose-web-development-company", label: "How to Choose a Website Development Company" },
+    ],
     name: "Schools & Education",
     tagline: "Digitize Your Campus Operations",
     description: "Admissions, fee collection, attendance, and parent communication — all in one system.",
@@ -150,6 +161,10 @@ export const industries: Industry[] = [
   },
   {
     slug: "healthcare",
+    relatedLinks: [
+      { href: "/blog/website-development-cost-india", label: "Website Development Cost in India" },
+      { href: "/blog/local-seo-small-business", label: "Local SEO for Small Businesses" },
+    ],
     name: "Healthcare",
     tagline: "Streamline Patient Care and Hospital Operations",
     description: "Online appointments, patient records, billing, and digital prescriptions.",
@@ -215,6 +230,10 @@ export const industries: Industry[] = [
   },
   {
     slug: "fitness-gym",
+    relatedLinks: [
+      { href: "/blog/social-media-management-cost", label: "Social Media Management Cost in India" },
+      { href: "/blog/local-seo-small-business", label: "Local SEO for Small Businesses" },
+    ],
     name: "Fitness & Gym",
     tagline: "Grow Your Gym with Smart Management",
     description: "Memberships, class bookings, trainer schedules, and payment tracking.",
@@ -280,6 +299,11 @@ export const industries: Industry[] = [
   },
   {
     slug: "interior-design",
+    caseStudy: { client: "Dream Home Interio", description: "A Gurugram interior studio website built on room-by-room services and a free-consultation funnel — delivered by the Optimax Studio team.", slug: "dream-home-interio-website" },
+    relatedLinks: [
+      { href: "/blog/website-development-cost-india", label: "Website Development Cost in India" },
+      { href: "/portfolio", label: "View our interior design portfolio" },
+    ],
     name: "Interior Design",
     tagline: "Impress Clients with Professional Project Management",
     description: "Client approvals, vendor tracking, timelines, and digital mood boards.",
@@ -345,6 +369,11 @@ export const industries: Industry[] = [
   },
   {
     slug: "retail-ecommerce",
+    caseStudy: { client: "GemFusions", description: "An online storefront for gemstones and spiritual jewellery with categories, cart, accounts and consultation — delivered by the Optimax Studio team.", slug: "gemfusions-store" },
+    relatedLinks: [
+      { href: "/blog/ecommerce-website-development-cost", label: "E-commerce Website Development Cost in India" },
+      { href: "/portfolio", label: "View our portfolio projects" },
+    ],
     name: "Retail & E-commerce",
     tagline: "Boost Online Sales with a High-Converting Store",
     description: "Conversion-optimized storefronts with inventory sync and abandoned cart recovery.",
@@ -410,6 +439,11 @@ export const industries: Industry[] = [
   },
   {
     slug: "corporate",
+    relatedLinks: [
+      { href: "/blog/custom-crm-development", label: "Custom CRM Development for Business" },
+      { href: "/blog/web-portal-development-guide", label: "Web Portal Development: Roles and Workflows" },
+      { href: "/blog/website-development-cost-india", label: "Website Development Cost in India" },
+    ],
     name: "Corporate",
     tagline: "Digital Transformation for Modern Enterprises",
     description: "Internal portals, approval workflows, employee self-service, and executive dashboards.",

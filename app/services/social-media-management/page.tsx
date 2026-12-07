@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FAQSection } from "@/components/ui/FAQSection";
 import { BottomCTA } from "@/components/ui/BottomCTA";
+import { RelatedGuides } from "@/components/ui/RelatedGuides";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import Link from "next/link";
@@ -599,6 +600,11 @@ export default function SocialMediaPage() {
           </div>
 
           {/* Bottom CTA */}
+          <RelatedGuides links={[
+    { href: "/blog/social-media-management-cost", label: "Social Media Management Cost in India: Compare Scope, Not Post Count" },
+    { href: "/blog/google-ads-vs-facebook-ads", label: "Google Ads vs Facebook Ads: Which Fits Your Business Enquiry Goal?" },
+    { href: "/blog/landing-page-optimization", label: "Landing Page Optimization: Improve the Path from Visit to Enquiry" },
+  ]} />
           <BottomCTA
             title="Ready to start your social media management project?"
             subtitle="Book a free 30-minute strategy call and let us show you what is possible."

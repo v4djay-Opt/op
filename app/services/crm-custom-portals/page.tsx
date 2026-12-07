@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FAQSection } from "@/components/ui/FAQSection";
 import { BottomCTA } from "@/components/ui/BottomCTA";
+import { RelatedGuides } from "@/components/ui/RelatedGuides";
 import { FadeIn } from "@/components/ui/FadeIn";
 import {
   CheckCircle2,
@@ -536,6 +537,11 @@ export default function CRMPage() {
           </div>
 
           {/* Bottom CTA */}
+          <RelatedGuides links={[
+    { href: "/blog/custom-crm-development", label: "Custom CRM Development: When Should Your Business Build Its Own CRM?" },
+    { href: "/blog/custom-software-development-cost", label: "Custom Software Development Cost in India: How to Scope a Reliable Estimate" },
+    { href: "/blog/web-portal-development-guide", label: "Web Portal Development: A Practical Guide to Roles and Workflows" },
+  ]} />
           <BottomCTA
             title="Ready to start your CRM & custom portals project?"
             subtitle="Book a free 30-minute strategy call and let us show you what is possible."

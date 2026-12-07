@@ -578,6 +578,21 @@ export default async function CaseStudyDetailPage({
                 </div>
               </FadeIn>
 
+              {/* Related service link */}
+              {cs.relatedService && (
+                <FadeIn>
+                  <Link
+                    href={cs.relatedService.href}
+                    className="block rounded-2xl border border-border bg-white p-6 shadow-card text-center transition-all hover:border-accent/30 hover:shadow-lg"
+                  >
+                    <span className="text-xs uppercase tracking-wider text-muted">Relevant service</span>
+                    <span className="mt-1 block text-sm font-semibold text-accent">
+                      {cs.relatedService.label} →
+                    </span>
+                  </Link>
+                </FadeIn>
+              )}
+
               {/* Portfolio cross-link */}
               {cs.portfolioSlug && (
                 <FadeIn>

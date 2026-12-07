@@ -10,6 +10,7 @@ export interface Service {
   process: { step: number; title: string; description: string }[];
   stats: { value: string; label: string };
   relatedCaseStudy?: string;
+  relatedLinks?: { href: string; label: string }[];
   faqs: { question: string; answer: string }[];
   modifiedAt?: string;
   seo?: Seo;
@@ -18,6 +19,12 @@ export interface Service {
 export const services: Service[] = [
   {
     slug: "web-design-development",
+    relatedLinks: [
+      { href: "/blog/website-development-cost-india", label: "Website Development Cost in India: How to Budget for a Business Website" },
+      { href: "/blog/choose-web-development-company", label: "How to Choose a Website Development Company for Your Business" },
+      { href: "/blog/website-redesign-cost", label: "Website Redesign Cost: What to Fix Before Rebuilding Your Site" },
+      { href: "/blog/seo-friendly-website-design", label: "SEO-Friendly Website Design: A Checklist Before Launch" },
+    ],
     name: "Web Design & Development",
     tagline: "Professional Websites Built Around Your Business",
     icon: "Globe",
@@ -76,6 +83,11 @@ export const services: Service[] = [
   },
   {
     slug: "digital-marketing",
+    relatedLinks: [
+      { href: "/blog/google-ads-vs-facebook-ads", label: "Google Ads vs Facebook Ads: Which Fits Your Business Enquiry Goal?" },
+      { href: "/blog/landing-page-optimization", label: "Landing Page Optimization: Improve the Path from Visit to Enquiry" },
+      { href: "/blog/real-estate-lead-generation-website", label: "Real Estate Lead Generation: Connect Your Website to the Sales Process" },
+    ],
     name: "Digital Marketing",
     tagline: "Campaigns Focused on Your Business Objectives",
     icon: "TrendingUp",
@@ -134,6 +146,11 @@ export const services: Service[] = [
   },
   {
     slug: "social-media-management",
+    relatedLinks: [
+      { href: "/blog/social-media-management-cost", label: "Social Media Management Cost in India: Compare Scope, Not Post Count" },
+      { href: "/blog/google-ads-vs-facebook-ads", label: "Google Ads vs Facebook Ads: Which Fits Your Business Enquiry Goal?" },
+      { href: "/blog/landing-page-optimization", label: "Landing Page Optimization: Improve the Path from Visit to Enquiry" },
+    ],
     name: "Social Media Management",
     tagline: "Build a Brand People Love and Remember",
     icon: "Share2",
@@ -192,6 +209,11 @@ export const services: Service[] = [
   },
   {
     slug: "crm-custom-portals",
+    relatedLinks: [
+      { href: "/blog/custom-crm-development", label: "Custom CRM Development: When Should Your Business Build Its Own CRM?" },
+      { href: "/blog/custom-software-development-cost", label: "Custom Software Development Cost in India: How to Scope a Reliable Estimate" },
+      { href: "/blog/web-portal-development-guide", label: "Web Portal Development: A Practical Guide to Roles and Workflows" },
+    ],
     name: "CRM & Custom Portals",
     tagline: "Software That Works Exactly How Your Business Does",
     icon: "Database",
@@ -250,6 +272,11 @@ export const services: Service[] = [
   },
   {
     slug: "search-engine-optimization",
+    relatedLinks: [
+      { href: "/blog/seo-services-cost-india", label: "SEO Services Cost in India: What Should a Monthly Package Include?" },
+      { href: "/blog/seo-friendly-website-design", label: "SEO-Friendly Website Design: A Checklist Before Launch" },
+      { href: "/blog/local-seo-small-business", label: "Local SEO for Small Businesses: A Gurugram and Delhi NCR Checklist" },
+    ],
     name: "Search Engine Optimization",
     tagline: "Practical SEO for Discoverability & Organic Growth",
     icon: "Search",

@@ -5,6 +5,7 @@ import { cmsMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FAQSection } from "@/components/ui/FAQSection";
 import { BottomCTA } from "@/components/ui/BottomCTA";
+import { RelatedGuides } from "@/components/ui/RelatedGuides";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { CheckCircle2 } from "lucide-react";
 
@@ -166,6 +167,8 @@ export default async function ServicePage({
               <FAQSection faqs={service.faqs} />
             </div>
           )}
+
+          <RelatedGuides links={service.relatedLinks ?? []} />
 
           <BottomCTA
             title={`Ready to start your ${service.name.toLowerCase()} project?`}

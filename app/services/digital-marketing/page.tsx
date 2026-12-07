@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FAQSection } from "@/components/ui/FAQSection";
 import { BottomCTA } from "@/components/ui/BottomCTA";
+import { RelatedGuides } from "@/components/ui/RelatedGuides";
 import { FadeIn } from "@/components/ui/FadeIn";
 import {
   CheckCircle2,
@@ -563,6 +564,11 @@ export default function DigitalMarketingPage() {
           </div>
 
           {/* Bottom CTA */}
+          <RelatedGuides links={[
+    { href: "/blog/google-ads-vs-facebook-ads", label: "Google Ads vs Facebook Ads: Which Fits Your Business Enquiry Goal?" },
+    { href: "/blog/landing-page-optimization", label: "Landing Page Optimization: Improve the Path from Visit to Enquiry" },
+    { href: "/blog/real-estate-lead-generation-website", label: "Real Estate Lead Generation: Connect Your Website to the Sales Process" },
+  ]} />
           <BottomCTA
             title="Ready to grow with a smarter digital marketing strategy?"
             subtitle="Share a few details and let us map out your growth plan."

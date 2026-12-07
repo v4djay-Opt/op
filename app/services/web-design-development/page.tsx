@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FAQSection } from "@/components/ui/FAQSection";
 import { BottomCTA } from "@/components/ui/BottomCTA";
+import { RelatedGuides } from "@/components/ui/RelatedGuides";
 import { FadeIn } from "@/components/ui/FadeIn";
 import {
   CheckCircle2,
@@ -715,6 +716,12 @@ export default function WebDesignPage() {
           </div>
 
           {/* Bottom CTA */}
+          <RelatedGuides links={[
+    { href: "/blog/website-development-cost-india", label: "Website Development Cost in India: How to Budget for a Business Website" },
+    { href: "/blog/choose-web-development-company", label: "How to Choose a Website Development Company for Your Business" },
+    { href: "/blog/website-redesign-cost", label: "Website Redesign Cost: What to Fix Before Rebuilding Your Site" },
+    { href: "/blog/seo-friendly-website-design", label: "SEO-Friendly Website Design: A Checklist Before Launch" },
+  ]} />
           <BottomCTA
             title="Let's build a website that actually grows your business."
             subtitle="Free consultation. Fixed pricing. 30-day support included."
