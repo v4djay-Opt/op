@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { clientIp, readJsonBody } from "@/lib/api/request-guard";
 import { Resend } from "resend";
 
 const resendApiKey = process.env.RESEND_API_KEY;
@@ -21,6 +22,7 @@ const RATE_WINDOW_MS = 60 * 1000;
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
+  if (rateMap.size > 5000) rateMap.clear();
   const entry = rateMap.get(ip);
   if (!entry || now > entry.resetAt) {
     rateMap.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
@@ -32,12 +34,7 @@ function isRateLimited(ip: string): boolean {
 
 export async function POST(request: NextRequest) {
   try {
-    const contentLength = Number(request.headers.get("content-length") || 0);
-    if (contentLength > 64 * 1024) {
-      return NextResponse.json({ error: "Request too large." }, { status: 413 });
-    }
-
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const ip = clientIp(request);
     if (isRateLimited(ip)) {
       return NextResponse.json(
         { error: "Too many requests. Please try again later." },
@@ -45,7 +42,13 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const body = await request.json();
+    const body = await readJsonBody(request);
+    if (body === "too-large") {
+      return NextResponse.json({ error: "Request too large." }, { status: 413 });
+    }
+    if (body === "invalid") {
+      return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
+    }
 
     /* Honeypot — bots fill this hidden field. Silently accept & drop. */
     if (typeof body.site_url === "string" && body.site_url.trim()) {

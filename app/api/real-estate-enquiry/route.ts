@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { clientIp, readJsonBody } from "@/lib/api/request-guard";
 import { Resend } from "resend";
 import { BUSINESS_TYPES } from "@/lib/data/real-estate-content";
 import { PACKAGE_OPTIONS } from "@/lib/data/real-estate-pricing";
@@ -30,6 +31,7 @@ const RATE_WINDOW_MS = 60 * 1000;
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
+  if (rateMap.size > 5000) rateMap.clear();
   const entry = rateMap.get(ip);
   if (!entry || now > entry.resetAt) {
     rateMap.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
@@ -64,12 +66,7 @@ function str(v: unknown, max = MAX_FIELD): string {
 
 export async function POST(request: NextRequest) {
   try {
-    const contentLength = Number(request.headers.get("content-length") || 0);
-    if (contentLength > 64 * 1024) {
-      return NextResponse.json({ error: "Request too large." }, { status: 413 });
-    }
-
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const ip = clientIp(request);
     if (isRateLimited(ip)) {
       return NextResponse.json(
         { error: "Too many requests. Please try again later." },
@@ -77,7 +74,13 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const body = await request.json();
+    const body = await readJsonBody(request);
+    if (body === "too-large") {
+      return NextResponse.json({ error: "Request too large." }, { status: 413 });
+    }
+    if (body === "invalid") {
+      return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
+    }
 
     /* Honeypot — bots fill this hidden field. Silently accept & drop. */
     if (str(body.site_url)) {
@@ -136,7 +139,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const attr = body.attribution ?? {};
+    const attr = (body.attribution ?? {}) as Record<string, unknown>;
     const row = (label: string, value: string) =>
       `<tr><td style="padding:8px;border:1px solid #ddd;"><strong>${label}</strong></td><td style="padding:8px;border:1px solid #ddd;">${escapeHtml(value) || "—"}</td></tr>`;
     const packageName = PACKAGE_OPTIONS.find((o) => o.id === packageId)?.label ?? packageId;

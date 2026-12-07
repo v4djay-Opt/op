@@ -29,7 +29,7 @@
 | F2 | High (fixed) | axios chain via unused `razorpay` package | `npm ls axios` | dep removed — payment route uses raw `fetch`, not the SDK |
 | F3 | High (fixed) | postcss & sharp nested under next | npm audit | resolved by the 16.5.0 upgrade |
 | F4 | Medium (fixed) | JSON-LD could break out of `<script>` via `</script>` in data | 8 raw `JSON.stringify` injections | `\u003c` escaping applied to all 8 |
-| F5 | Low — **owner decision** | `POST /api/payment` publicly reachable but has **no live caller** (RazorpayButton existed only in archived `.draft/`) | code search | Defended: allowlisted amounts, 10/min rate limit, 503 without keys, server-side order creation. **Recommend** removing the route + `/payment/success` if payments are not launching — flagged for approval, not deleted unilaterally. No signature-verification webhook exists → no order can be marked paid server-side; acceptable while unused |
+| F5 | Low — **owner decision** | `POST /api/payment` publicly reachable but has **no live caller** (RazorpayButton existed only in archived `.draft/`) | code search | **RESOLVED 2026-12-07** — removed with owner approval; see §7 Corrections Round 2 |
 | F6 | Low | In-memory rate limiting is per-process — under Passenger multi-process it's best-effort | route code | Documented in README; adequate for current volume; upgrade path = Passenger sticky or store |
 | F7 | Info | `x-forwarded-for` trusted for rate-limit keying — spoofable only to *bypass* limits, not to affect others | route code | Behind Passenger, XFF comes from the front proxy; acceptable. Hardened note added |
 | F8 | Info | HSTS absent — requires verified full-domain HTTPS incl. subdomains | headers audit | Host-level (cPanel) task post-launch; intentionally not preloaded |
@@ -73,3 +73,20 @@ Allowlist documented in `README.md`: `app/ components/ lib/ public/ .htaccess ne
 **Release-ready.** No known critical/high unremediated issue; `npm audit` = 0 across 372 packages. F5–F8 are documented low/info items with owner actions. Nothing deployed automatically.
 
 **Not claimed:** zero-vulnerability status — audit covers known advisories on installed versions only; dependencies should be re-audited at deploy time.
+
+## 7. CORRECTIONS ROUND 2 (2026-12-07 — owner-directed)
+
+| # | Correction | Evidence |
+|---|---|---|
+| C1 | **Archive relocated outside htdocs** → `~/Documents/optimax-dev-archive-2026-12-07` | `ls` verified: 13 items, 2.6MB; nothing matching remains under htdocs |
+| C2 | **Razorpay fully removed** (owner-approved) | `app/api/payment/` + `app/payment/` deleted → both return 404; `RAZORPAY_*` removed from `.env.example`/`.env.local`; `checkout.razorpay.com`/`api.razorpay.com` removed from CSP script-src/frame-src/connect-src. Marketing copy mentions (pricing FAQ, integrations icon grid, privacy disclosure) kept intentionally — they describe client services, not site function |
+| C3 | **JSON-LD escaping verified** — all 8 `JSON.stringify` injections use `.replace(/</g,"\u003c")`; zero unescaped remain | grep census: 8 escaped / 0 raw |
+| C4 | **Regression test added** — `scripts/regression-test.mjs` (no deps): full sitemap crawl + headers + sensitive-file probes + 9-check API battery | executed: **21/21 pass** |
+| C5 | **Real body-size enforcement** — `lib/api/request-guard.ts` streams the body with a hard 64KB cap enforced during the read; forged/missing Content-Length and chunked bodies cannot bypass; drains without storing so clients receive clean 413 (no RST); malformed JSON → 400 | live: 200KB declared → 413; chunked no-length → 413; `{}` → 400 |
+| C6 | **Trusted-proxy hardening** — `clientIp()` takes the LAST XFF entry (appended by Passenger/Apache; earlier entries client-controlled) + charset/length validation, `"direct"` fallback; rate/dedupe maps bounded (>5000 → clear) to prevent memory growth | live: 6th request from fixed IP → 429 |
+| C7 | **Full git-history secret scan** — `git log -all -p` scanned for key/token patterns (Resend, Razorpay, PEM, AWS, Slack) | **0 matches** across all commits |
+| C8 | **Dependency re-audit** — `npm audit --omit=dev` on next@16.5.0 | **0 vulnerabilities** |
+| C9 | **Route-count reconciliation** — prior "34/34" was the enumerated sample; authoritative count = sitemap crawl: **55 public URLs, all 200** (verified every run by the regression script) | regression output §1 |
+| C10 | Gates re-run post-corrections | lint clean · `tsc --noEmit` clean · `next build` green · prod restart verified |
+
+**Owner approvals recorded:** Razorpay removal (this round). Still open: host-level HSTS, real case-study durations.
