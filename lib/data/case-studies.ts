@@ -46,6 +46,8 @@ export interface CaseStudy {
   deliverables?: string[];
   /** Live project URL — renders the "Visit Live Website" button. */
   websiteUrl?: string;
+  /** Real delivery duration — display only when the owner supplies it. */
+  duration?: string;
   image?: string;
   mobileImage?: string;
   imageAlt?: string;

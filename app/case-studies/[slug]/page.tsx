@@ -517,15 +517,64 @@ export default async function CaseStudyDetailPage({
                 </FadeIn>
               )}
 
-              {/* Industry tag */}
+              {/* Project details */}
               <FadeIn>
                 <div className="rounded-2xl border border-border bg-white p-6 shadow-card">
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-text mb-3 font-display">
-                    Industry
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-text mb-4 font-display">
+                    Project Details
                   </h3>
-                  <span className="inline-flex items-center rounded-full bg-accent/10 px-3 py-1.5 text-sm font-medium text-accent">
-                    {cs.industry}
-                  </span>
+                  <dl className="space-y-3 text-sm">
+                    <div className="flex items-start justify-between gap-3">
+                      <dt className="text-muted">Industry</dt>
+                      <dd className="text-right">
+                        <span className="inline-flex items-center rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
+                          {cs.industry}
+                        </span>
+                      </dd>
+                    </div>
+                    {cs.city && (
+                      <div className="flex items-start justify-between gap-3">
+                        <dt className="text-muted">Location</dt>
+                        <dd className="text-right font-medium text-text">{cs.city}</dd>
+                      </div>
+                    )}
+                    {cs.websiteUrl && (
+                      <div className="flex items-start justify-between gap-3">
+                        <dt className="text-muted">Website</dt>
+                        <dd className="text-right">
+                          <a
+                            href={cs.websiteUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-medium text-accent hover:underline"
+                          >
+                            {cs.websiteUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                          </a>
+                        </dd>
+                      </div>
+                    )}
+                    {cs.techStack && cs.techStack.length > 0 && (
+                      <div className="flex items-start justify-between gap-3">
+                        <dt className="text-muted shrink-0 pt-1">Technology</dt>
+                        <dd className="flex flex-wrap justify-end gap-1.5">
+                          {cs.techStack.map((t) => (
+                            <span
+                              key={t}
+                              className="rounded-full bg-accent-light px-2.5 py-1 text-[11px] font-semibold text-accent"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </dd>
+                      </div>
+                    )}
+                    {cs.duration && (
+                      <div className="flex items-start justify-between gap-3">
+                        <dt className="text-muted">Duration</dt>
+                        <dd className="text-right font-medium text-text">{cs.duration}</dd>
+                      </div>
+                    )}
+                  </dl>
                 </div>
               </FadeIn>
 
