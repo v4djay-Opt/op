@@ -39,7 +39,7 @@ const services = [
     statLabel: "Websites Delivered",
     href: "/services/web-design-development",
     color: "#D8E8D4",
-    image: "/images/services/web-design.png",
+    image: "/images/services/web-design.webp",
   },
   {
     icon: TrendingUp,
@@ -56,7 +56,7 @@ const services = [
     statLabel: "Campaign Management",
     href: "/services/digital-marketing",
     color: "#E8F0D8",
-    image: "/images/services/digital-marketing.png",
+    image: "/images/services/digital-marketing.webp",
   },
   {
     icon: Share2,
@@ -73,7 +73,7 @@ const services = [
     statLabel: "Social Media Management",
     href: "/services/social-media-management",
     color: "#D8E8E4",
-    image: "/images/services/social-media.png",
+    image: "/images/services/social-media.webp",
   },
   {
     icon: Database,
@@ -90,7 +90,7 @@ const services = [
     statLabel: "Large-Scale Apps Built",
     href: "/services/crm-custom-portals",
     color: "#DDE8D8",
-    image: "/images/services/crm-portals.png",
+    image: "/images/services/crm-portals.webp",
   },
   {
     icon: Search,
@@ -107,7 +107,7 @@ const services = [
     statLabel: "Search Optimization",
     href: "/services/search-engine-optimization",
     color: "#D8DDE8",
-    image: "/images/services/seo.png",
+    image: "/images/services/seo.webp",
   },
 ];
 
